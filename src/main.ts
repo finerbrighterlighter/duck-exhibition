@@ -23,7 +23,15 @@ function markSeen(): void {
   }
 }
 
+/** Site pages: relative on htunteza.com (and beta); anywhere else (a clone, a local server) the same paths on
+ * htunteza.com, so no link is dead outside the site. */
+const SITE = /(^|\.)htunteza\.com$/.test(location.hostname) ? '' : 'https://htunteza.com';
+const siteUrl = (u: string): string => (u.startsWith('/') && !u.startsWith('//') ? SITE + u : u);
+
 function boot(): void {
+  if (SITE) {
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]')) a.href = siteUrl(a.getAttribute('href')!);
+  }
   markSeen();
   const canvas = document.getElementById('stage-canvas') as HTMLCanvasElement;
   /** Phone breakpoint, same as the CSS (max-width: 860px). */
@@ -64,7 +72,7 @@ function boot(): void {
       ...arc.nodes.map((n) => {
         const li = document.createElement('li');
         const a = document.createElement('a');
-        a.href = n.url;
+        a.href = siteUrl(n.url);
         a.textContent = `${n.year} · ${n.label}`;
         li.append(a);
         return li;
@@ -99,7 +107,7 @@ function boot(): void {
         .map((l) => {
           const attrs = l.external ? ' target="_blank" rel="noopener"' : '';
           // ↗ only for another site (new tab); a site page opens in the same tab (→), as on htunteza.com
-          return `<a href="${l.href}"${attrs}>${l.label}<span aria-hidden="true"> ${l.external ? '↗' : '→'}</span></a>`;
+          return `<a href="${siteUrl(l.href)}"${attrs}>${l.label}<span aria-hidden="true"> ${l.external ? '↗' : '→'}</span></a>`;
         })
         .join('');
     } else {
@@ -285,7 +293,7 @@ function boot(): void {
   canvas.addEventListener('click', (e) => {
     const dot = dotAt(e.clientX, e.clientY);
     if (dot) {
-      location.href = dot.url;
+      location.href = siteUrl(dot.url);
       return;
     }
     const hitDuck = stage.pokeAt(e.clientX, e.clientY);

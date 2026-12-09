@@ -192,12 +192,13 @@ async function assertStructuralStability(page, label, errors) {
     if (/BKK|TRD|°C|Δ\d/i.test(metrics.coords)) {
       errors.push(`Live temperature telemetry still present at ${label}: "${metrics.coords}"`);
     }
-    // The bar holds two links: the mark (https://htunteza.com/) and "Enter site" (/), the way out of the
+    // The bar holds two links: the mark and "Enter site" (/ on htunteza.com; verify serves the page locally, so
+    // main.ts gives them the https://htunteza.com origin), the way out of the
     // exhibition from the first second. The page writes the "seen" date the gate on the home page reads.
-    if (metrics.wordmarkHref !== '/' || metrics.topBarLinkCount !== 2) {
+    if (metrics.wordmarkHref !== 'https://htunteza.com/' || metrics.topBarLinkCount !== 2) {
       errors.push(`Expected the bar mark and "Enter site" as the only links in #top-bar at ${label}: ${JSON.stringify(metrics)}`);
     }
-    if (!metrics.siteLink || metrics.siteLink.href !== '/' || !metrics.siteLink.visible || !metrics.siteLink.clear) {
+    if (!metrics.siteLink || metrics.siteLink.href !== 'https://htunteza.com/' || !metrics.siteLink.visible || !metrics.siteLink.clear) {
       errors.push(`"Enter site" missing, hidden or overlapping at ${label}: ${JSON.stringify(metrics.siteLink)}`);
     }
     if (!(metrics.seen > Date.now() - 10 * 60 * 1000)) {
