@@ -10,7 +10,23 @@ function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
 }
 
+/** htunteza.com sends a first visit to its home page here, then again 30 days after the last view
+ * (duck_station, the inline gate in the home page head). The key and the value are shared with that gate. */
+const SEEN_KEY = 'htb-exhibition-seen';
+
+function markSeen(): void {
+  try {
+    localStorage.setItem(SEEN_KEY, String(Date.now()));
+  } catch {
+    // Storage blocked: the gate cannot read it either, so it shows the home page.
+  }
+}
+
+/** On htunteza.com (and beta) the site reads now.json from oslo; the local server proxies /now.json. */
+const NOW_URL = /(^|\.)htunteza\.com$/.test(location.hostname) ? 'https://now.htunteza.com/now.json' : '/now.json';
+
 function boot(): void {
+  markSeen();
   const canvas = document.getElementById('stage-canvas') as HTMLCanvasElement;
   /** Phone breakpoint, same as the CSS (max-width: 860px). */
   const PHONE = window.matchMedia('(max-width: 860px)');
@@ -368,7 +384,7 @@ function boot(): void {
   });
 
   // Live "Last played" line from /now.json. Without data it keeps "Last played: -----" from index.html.
-  fetch('/now.json')
+  fetch(NOW_URL)
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
       const l = data?.listening?.data;

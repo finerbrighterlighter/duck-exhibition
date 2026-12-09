@@ -5,14 +5,14 @@
 /* Atkinson has no arrows: a 0.5 KB cut of Adwaita Mono (Iosevka, SIL OFL 1.1) supplies → and ↗. */
 @font-face {
   font-family: "Duck Arrows";
-  src: url("/fonts/Arrows.woff2") format("woff2");
+  src: url("fonts/Arrows.woff2") format("woff2");
   unicode-range: U+2192, U+2197;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Atkinson Hyperlegible Next";
-  src: url("/fonts/AtkinsonHyperlegibleNext.woff2") format("woff2");
+  src: url("fonts/AtkinsonHyperlegibleNext.woff2") format("woff2");
   font-weight: 400 800;
   font-style: normal;
   font-display: swap;
@@ -20,7 +20,7 @@
 
 @font-face {
   font-family: "Atkinson Hyperlegible Mono";
-  src: url("/fonts/AtkinsonHyperlegibleMono.woff2") format("woff2");
+  src: url("fonts/AtkinsonHyperlegibleMono.woff2") format("woff2");
   font-weight: 400 800;
   font-style: normal;
   font-display: swap;
@@ -226,9 +226,29 @@ html[data-top-ink="dark"] .mark-lockup.mark-dark {
   }
 }
 
+/* "Enter site": the way out to htunteza.com from the first second (the home page sends first visits
+ * here; see duck_station decisions "Exhibition"). Same box as the Sound toggle. */
+.site-link {
+  margin: 0 0 0 auto;
+  padding: 5px 10px;
+  border: 1px solid var(--top-muted);
+  color: var(--top-fg);
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.site-link:hover {
+  border-color: var(--top-fg);
+}
+
 .sound-toggle {
   appearance: none;
-  margin: 0 0 0 auto;
+  margin: 0;
   padding: 5px 10px;
   border: 1px solid var(--top-muted);
   background: transparent;
@@ -439,7 +459,8 @@ html[data-top-ink="dark"] .sound-toggle[aria-pressed="true"] .sound-pip {
       max(16px, env(safe-area-inset-right, 0px));
   }
 
-  .sound-toggle {
+  .sound-toggle,
+  .site-link {
     padding: 4px 8px;
     font-size: 0.68rem;
   }

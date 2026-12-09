@@ -8,6 +8,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { requireDep } from './deps.mjs';
+import { execFileSync } from 'node:child_process';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -113,6 +114,10 @@ async function main() {
       (firstLoadGz / 1024).toFixed(2).padStart(9)
   );
   console.log('------------------------------------------------------------\n');
+
+  // Change stamp (stamp/1, tools/STAMP.md): duck_station's ops/sync_board.py copies dist/ to /exhibition/
+  // and keeps a lock of this file, so its nightly resync sees a new build.
+  execFileSync('python3', [path.join(ROOT, 'tools', 'stamp.py'), 'make', DIST, '--source', 'duck-board'], { stdio: 'inherit' });
 }
 
 main().catch((err) => {

@@ -176,6 +176,15 @@ async function assertStructuralStability(page, label, errors) {
         loupe: st.loupe,
         wordmarkHref: document.querySelector('.mark')?.getAttribute('href'),
         topBarLinkCount: document.querySelectorAll('#top-bar a').length,
+        siteLink: (() => {
+          const el = document.querySelector('#top-bar .site-link');
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          const m = document.querySelector('#top-bar .mark').getBoundingClientRect();
+          const b = document.getElementById('btn-sound').getBoundingClientRect();
+          return { href: el.getAttribute('href'), visible: r.width > 0 && r.height >= 24, clear: r.left >= m.right + 8 && r.right <= b.left - 4 };
+        })(),
+        seen: Number(localStorage.getItem('htb-exhibition-seen') || 0),
         coords,
       };
     });
@@ -183,8 +192,16 @@ async function assertStructuralStability(page, label, errors) {
     if (/BKK|TRD|°C|Δ\d/i.test(metrics.coords)) {
       errors.push(`Live temperature telemetry still present at ${label}: "${metrics.coords}"`);
     }
-    if (metrics.wordmarkHref !== 'https://htunteza.com/' || metrics.topBarLinkCount !== 1) {
-      errors.push(`Expected only the bar mark linking to https://htunteza.com/ in #top-bar at ${label}: ${JSON.stringify(metrics)}`);
+    // The bar holds two links: the mark (https://htunteza.com/) and "Enter site" (/), the way out of the
+    // exhibition from the first second. The page writes the "seen" date the gate on the home page reads.
+    if (metrics.wordmarkHref !== 'https://htunteza.com/' || metrics.topBarLinkCount !== 2) {
+      errors.push(`Expected the bar mark and "Enter site" as the only links in #top-bar at ${label}: ${JSON.stringify(metrics)}`);
+    }
+    if (!metrics.siteLink || metrics.siteLink.href !== '/' || !metrics.siteLink.visible || !metrics.siteLink.clear) {
+      errors.push(`"Enter site" missing, hidden or overlapping at ${label}: ${JSON.stringify(metrics.siteLink)}`);
+    }
+    if (!(metrics.seen > Date.now() - 10 * 60 * 1000)) {
+      errors.push(`localStorage htb-exhibition-seen not written at ${label}: ${metrics.seen}`);
     }
     // The caption sits between the scene and the dock.
     if (metrics.cardTop < metrics.slot.bottom - 1 || metrics.cardBottom > metrics.dockTop + 1) {
