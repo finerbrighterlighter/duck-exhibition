@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/favicon/duck.svg" width="160" alt="The duck from the duck mascot kit">
+  <img src="media/between-navy.svg" width="160" alt="The between-navy duck from the duck mascot kit: half yellow, half navy">
 </p>
 
 <h1 align="center">duck-board</h1>
