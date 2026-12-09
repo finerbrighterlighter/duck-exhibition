@@ -1,4 +1,4 @@
-// Duck Board controller: scroll/touch/key progress u in [0, 3], lens drag, caption copy and kicker,
+// Duck Exhibition controller: scroll/touch/key progress u in [0, 3], lens drag, caption copy and kicker,
 // latitude ruler ink, iOS Safari top/bottom bar tint (solid #top-bar / #bottom-dock + theme-color),
 // the works on the Act IV arc (works.ts) with clicks on their dots and a link list for screen readers.
 

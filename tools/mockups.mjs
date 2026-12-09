@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Capture the page as mockups: every viewport x act, plus one contact sheet.
 // Usage: node server.mjs & ; node tools/mockups.mjs [baseUrl]
-// Output: /tmp/duck_board_mockups (override with MOCKUP_DIR).
+// Output: /tmp/duck_exhibition_mockups (override with MOCKUP_DIR).
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,7 +10,7 @@ import { chromePath, requireDep } from './deps.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const OUT = process.env.MOCKUP_DIR || '/tmp/duck_board_mockups';
+const OUT = process.env.MOCKUP_DIR || '/tmp/duck_exhibition_mockups';
 const BASE = process.argv[2] || 'http://127.0.0.1:4328/';
 const puppeteer = requireDep('puppeteer');
 
@@ -54,7 +54,7 @@ page.on('pageerror', (e) => errors.push(String(e)));
   const row = (vp, w) =>
     `<div class="row">${ACTS.map((a) => `<img src="${img(vp, a)}" style="width:${w}px">`).join('')}</div>`;
   const html = `<!doctype html><html><body style="margin:0;padding:24px;background:#e9e9ef;font:600 22px system-ui;color:#00205B">
-    <div style="margin:0 0 16px">Duck Board — desktop 1440×900</div>
+    <div style="margin:0 0 16px">Duck Exhibition — desktop 1440×900</div>
     <style>.row{display:flex;gap:16px;margin-bottom:24px;align-items:flex-start}img{display:block;box-shadow:0 0 0 1px #0002}</style>
     ${row('desktop', 560)}
     <div style="margin:0 0 16px">tablet 820×1180 and phone 390×844</div>

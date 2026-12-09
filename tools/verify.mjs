@@ -5,7 +5,7 @@
 // - No page errors; contrast >= 8:1 for the bar mark, Sound button, headline and active act stop, measured
 //   against the ground behind each; headline does not move between acts; caption sits between the scene and
 //   the dock; the default lens stays inside the scene; phone touch targets >= 44 px.
-// - Saves screenshots to /tmp/duck_board_shots (SHOTS_DIR overrides).
+// - Saves screenshots to /tmp/duck_exhibition_shots (SHOTS_DIR overrides).
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,7 +15,7 @@ import { chromePath, localNowJson, requireDep } from './deps.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
-const SHOTS = process.env.SHOTS_DIR || '/tmp/duck_board_shots';
+const SHOTS = process.env.SHOTS_DIR || '/tmp/duck_exhibition_shots';
 const LOCAL_NOW = localNowJson;
 
 const puppeteer = requireDep('puppeteer');
@@ -249,7 +249,7 @@ async function main() {
   await page.setRequestInterception(true);
   page.on('request', (req) => {
     const u = new URL(req.url());
-    if (u.origin !== 'http://duck-board.local') return req.abort();
+    if (u.origin !== 'http://duck-exhibition.local') return req.abort();
     if (u.pathname === '/now.json') {
       return req.respond({
         status: 200,
@@ -272,7 +272,7 @@ async function main() {
 
   // 00. 13" 2017 MacBook Pro browser viewport check (1280x710)
   await page.setViewport({ width: 1280, height: 710, deviceScaleFactor: 2 });
-  await page.goto('http://duck-board.local/', { waitUntil: 'networkidle0' });
+  await page.goto('http://duck-exhibition.local/', { waitUntil: 'networkidle0' });
   await wait(150);
   await assertStructuralStability(page, '13-inch MBP 1280x710', errors);
 

@@ -2,7 +2,7 @@
   <img src="media/between-navy.svg" width="160" alt="The between-navy duck from the duck mascot kit: half yellow, half navy">
 </p>
 
-<h1 align="center">duck-board</h1>
+<h1 align="center">duck-exhibition</h1>
 
 <p align="center"><em>Between Observations</em>: a one-page poster in four acts, Yangon → Bangkok → Trondheim.</p>
 

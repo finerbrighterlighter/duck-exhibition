@@ -53,7 +53,7 @@ function fetchRemoteNow() {
   return new Promise((resolve, reject) => {
     const req = https.get(
       'https://now.htunteza.com/now.json',
-      { timeout: 2500, headers: { 'User-Agent': 'duck-board/1.0' } },
+      { timeout: 2500, headers: { 'User-Agent': 'duck-exhibition/1.0' } },
       (res) => {
         if (res.statusCode !== 200) {
           res.resume();
@@ -190,5 +190,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Duck Board serving dist/ at http://${HOST}:${PORT}`);
+  console.log(`Duck Exhibition serving dist/ at http://${HOST}:${PORT}`);
 });

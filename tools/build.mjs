@@ -92,7 +92,7 @@ async function main() {
     'house-style/logo/duck-white.svg',
   ]);
 
-  console.log('\nDuck Board Build Size Audit:');
+  console.log('\nDuck Exhibition Build Size Audit:');
   console.log('------------------------------------------------------------');
   console.log('File'.padEnd(42) + 'Raw KB'.padStart(9) + 'Gzip KB'.padStart(9));
   console.log('------------------------------------------------------------');
@@ -117,7 +117,7 @@ async function main() {
 
   // Change stamp (stamp/1, tools/STAMP.md): duck_station's ops/sync_board.py copies dist/ to /exhibition/
   // and keeps a lock of this file, so its nightly resync sees a new build.
-  execFileSync('python3', [path.join(ROOT, 'tools', 'stamp.py'), 'make', DIST, '--source', 'duck-board'], { stdio: 'inherit' });
+  execFileSync('python3', [path.join(ROOT, 'tools', 'stamp.py'), 'make', DIST, '--source', 'duck-exhibition'], { stdio: 'inherit' });
 }
 
 main().catch((err) => {
