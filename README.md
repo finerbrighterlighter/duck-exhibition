@@ -13,7 +13,7 @@
   <a href="LICENSE-ART"><img src="https://img.shields.io/badge/art-CC%20BY%204.0-00205b" alt="Duck artwork licence: CC BY 4.0"></a>
   <a href="LICENSE-ART"><img src="https://img.shields.io/badge/marks-all%20rights%20reserved-ba0c2f" alt="Marks: all rights reserved"></a>
   <a href="LICENSE-ART"><img src="https://img.shields.io/badge/fonts-OFL%201.1-00205b" alt="Fonts licence: SIL OFL 1.1"></a>
-  <img src="https://img.shields.io/badge/first%20load-78%20KB%20gzip-FFB13B" alt="First load: 78 KB gzip">
+  <img src="https://img.shields.io/badge/first%20load-113%20KB%20gzip-FFB13B" alt="First load: 113 KB gzip">
 </p>
 
 ![The four acts on desktop, tablet and phone](media/acts.jpg)
@@ -27,7 +27,7 @@ The page tells one researcher's path from dentistry to health data science. Each
 | I | Yangon | 2012–2019 | Dental arches at 1:1 scale, instruments, a full-mouth perio chart (32 teeth × 6 sites) | Crisp crowns and probing depths |
 | II | Bangkok | 2019–2027 | Uneven hospital visit windows for many patients | Imputation bands between visits |
 | III | Trondheim | from 2027 | Fjord relief and aurora | Treated vs untreated outcome curves, Y(1) vs Y(0) |
-| IV | Between | now | An arc of 16 works in time order, latitude on the vertical axis | Map of Myanmar and Thailand (and Norway) |
+| IV | Between | now | An arc of the works in time order (from the site data), latitude on the vertical axis | Map of Myanmar and Thailand (and Norway) |
 
 ## Quick start
 
@@ -43,7 +43,7 @@ To test on a phone on the same network, serve on all interfaces: `HOST=0.0.0.0 n
 | Command | What it does |
 |---|---|
 | `npm run build` | Bundles `src/` with esbuild, copies `public/`, and prints a size report (gzip level 9) |
-| `npm run serve` | Serves `dist/` and `/now.json` on port 4328 (`PORT`, `HOST` change this) |
+| `npm run serve` | Serves `dist/` on port 4328 (`PORT`, `HOST` change this) |
 | `npm run verify` | Headless checks in Chromium on desktop, laptop, tablet and phone sizes |
 | `npm run mockups` | Screenshots of every act at every size, plus a contact sheet (needs a running server) |
 | `npm run typecheck` | Strict TypeScript check of `src/` |
@@ -54,18 +54,19 @@ To test on a phone on the same network, serve on all interfaces: `HOST=0.0.0.0 n
 
 ```
 src/
-  main.ts          controller: scroll, touch, keys, caption copy, iOS Safari bar tint, "Last played" line
+  main.ts          controller: scroll, touch, keys, caption copy, iOS Safari bar tint, work dot links
   stage.ts         Canvas2D scenes for the four acts and the lens
   sculpture.ts     the 3D rubber duck (mesh, shading, blueprint view)
   dentition.ts     dental arches with six probing sites per tooth
   perio_chart.ts   the full-mouth perio chart behind Act I
   instruments.ts   mouth mirror, explorer and periodontal probe
   geography.ts     skylines and country outlines
-  chapters.ts      the copy, links and work nodes (edit content here)
+  chapters.ts      the copy and links (edit content here)
+  works.ts         reads the works from the page and places them on the arc
   audio.ts         optional chime and quack
 public/            index.html, styles.css (base), layouts.css (placement), fonts, favicons and bar marks (same as htunteza.com)
 tools/             build.mjs, verify.mjs, mockups.mjs, deps.mjs
-server.mjs         static server with gzip and a same-origin /now.json
+server.mjs         static server with gzip
 media/             README screenshot
 ```
 
@@ -82,13 +83,12 @@ media/             README screenshot
 | File | Purpose | If it is missing |
 |---|---|---|
 | `private-assets/sounds/duck_quack.mp3` | The quack on a duck tap (not in this repository) | The duck is silent |
-| `DUCK_NOW_JSON` (environment variable) | Path to a local `now.json` for the "Last played" line | The server tries now.htunteza.com, then shows `Last played: -----` |
 
 ## Type and size
 
 Text uses the house-style typefaces: Atkinson Hyperlegible Next, and Atkinson Hyperlegible Mono for data labels. Both are subset to Latin with weights 400–800. A 0.5 KB font adds the → and ↗ arrows, which Atkinson does not have.
 
-The first load is about 78 KB gzip: fonts 40 KB, script 27 KB, and HTML, CSS, bar marks and favicon 11 KB. The scenes are drawn by code, so the page has no images apart from the bar marks and the favicon.
+The first load is about 113 KB gzip: fonts 74 KB (the same files as htunteza.com, so the site loads them from the cache), script 27 KB, and HTML, CSS, bar marks and favicon 11 KB. The scenes are drawn by code, so the page has no images apart from the bar marks and the favicon.
 
 ## Licences
 
