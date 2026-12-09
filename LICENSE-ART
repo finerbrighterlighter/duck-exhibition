@@ -23,7 +23,7 @@ The code is MIT (see LICENSE). The other files have their own licences.
    Files: public/fonts/
    - AtkinsonHyperlegibleNext.woff2, AtkinsonHyperlegibleMono.woff2:
      Atkinson Hyperlegible Next and Mono, copyright 2020-2024 The Atkinson
-     Hyperlegible Next / Mono Project Authors, subset to Latin and weights
-     400-800. Licence texts next to the fonts.
+     Hyperlegible Next / Mono Project Authors (Braille Institute), the same
+     files as htunteza.com. Licence texts next to the fonts.
    - Arrows.woff2: two glyphs (U+2192, U+2197) cut from Adwaita Mono, which is
      based on Iosevka by Renzhi Li. Licence text in Arrows-OFL.txt.
