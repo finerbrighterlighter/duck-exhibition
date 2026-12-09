@@ -1,13 +1,19 @@
+<p align="center">
+  <img src="public/favicon/duck.svg" width="160" alt="The duck from the duck mascot kit">
+</p>
+
 <h1 align="center">duck-board</h1>
 
 <p align="center"><em>Between Observations</em>: a one-page poster in four acts, Yangon → Bangkok → Trondheim.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/typescript-Canvas2D-3178C6?logo=typescript&logoColor=white" alt="TypeScript, Canvas2D">
-  <img src="https://img.shields.io/badge/runtime%20deps-none-00205b" alt="No runtime dependencies">
-  <img src="https://img.shields.io/badge/first%20load-78%20KB-ffdc00" alt="First load 78 KB gzip">
+  <img src="https://img.shields.io/badge/typescript-6.0-3178C6?logo=typescript&logoColor=white" alt="TypeScript 6.0">
+  <img src="https://img.shields.io/badge/canvas2d-no%20libraries-00205b" alt="Canvas2D, no libraries">
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-00205b" alt="Code licence: MIT"></a>
-  <a href="LICENSE-ART"><img src="https://img.shields.io/badge/art-see%20LICENSE--ART-00205b" alt="Artwork licences"></a>
+  <a href="LICENSE-ART"><img src="https://img.shields.io/badge/art-CC%20BY%204.0-00205b" alt="Duck artwork licence: CC BY 4.0"></a>
+  <a href="LICENSE-ART"><img src="https://img.shields.io/badge/wordmark-all%20rights%20reserved-ba0c2f" alt="Wordmark: all rights reserved"></a>
+  <a href="LICENSE-ART"><img src="https://img.shields.io/badge/fonts-OFL%201.1-00205b" alt="Fonts licence: SIL OFL 1.1"></a>
+  <img src="https://img.shields.io/badge/first%20load-78%20KB%20gzip-FFB13B" alt="First load: 78 KB gzip">
 </p>
 
 ![The four acts on desktop, tablet and phone](media/acts.jpg)
