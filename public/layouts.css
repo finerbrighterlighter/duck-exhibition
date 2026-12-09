@@ -41,7 +41,7 @@ html .bottom-dock {
   justify-content: flex-start;
 }
 html .dock-meta {
-  justify-content: space-between;
+  justify-content: flex-end;
   flex: 1;
   height: auto;
 }
@@ -163,18 +163,29 @@ html .chapter-links {
   html {
     --cap: clamp(230px, 34dvh, 280px);
   }
+  /* --pill-b: the act pill's bottom edge. iOS Safari 26 floats its toolbar (about 80 px with the home
+   * indicator) over the page, so on iOS the pill stays at least 88 px up (owner, 2026-12-09: no overlap). */
+  html {
+    --pill-b: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+  @supports (-webkit-touch-callout: none) {
+    html {
+      --pill-b: max(88px, calc(1rem + env(safe-area-inset-bottom, 0px)));
+    }
+  }
   html #stage-slot {
     top: calc(42px + 6px + env(safe-area-inset-top, 0px));
-    bottom: calc(40px + var(--cap) + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--pill-b) + 58px + var(--cap) - 22px);
     left: 0;
     right: 0;
   }
-  /* Phone: the ruler folds into a floating pill at bottom: 1rem. */
+  /* Phone: the ruler folds into a floating pill, centred (owner, 2026-12-09), at --pill-b. */
   html .act-scrubber {
     top: auto;
-    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-    left: auto;
-    right: 16px;
+    bottom: var(--pill-b);
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
     width: auto;
   }
   html .rail-list {
@@ -211,11 +222,8 @@ html .chapter-links {
   html .rail-stop.is-active::before {
     left: 8px;
   }
-  html .live-pulse {
-    max-width: calc(100% - 210px);
-  }
   html .editorial-placard {
-    bottom: calc(40px + 22px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--pill-b) + 58px);
     left: 16px;
     right: 16px;
     height: calc(var(--cap) - 22px);

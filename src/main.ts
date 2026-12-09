@@ -1,10 +1,11 @@
 // Duck Board controller: scroll/touch/key progress u in [0, 3], lens drag, caption copy and kicker,
 // latitude ruler ink, iOS Safari top/bottom bar tint (solid #top-bar / #bottom-dock + theme-color),
-// and the live /now.json "Last played" line.
+// the works on the Act IV arc (works.ts) with clicks on their dots and a link list for screen readers.
 
 import { MonographAudio } from './audio';
 import { CHAPTERS } from './chapters';
 import { SpatialStage } from './stage';
+import { layoutWorks, readWorks } from './works';
 
 function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
@@ -21,9 +22,6 @@ function markSeen(): void {
     // Storage blocked: the gate cannot read it either, so it shows the home page.
   }
 }
-
-/** On htunteza.com (and beta) the site reads now.json from oslo; the local server proxies /now.json. */
-const NOW_URL = /(^|\.)htunteza\.com$/.test(location.hostname) ? 'https://now.htunteza.com/now.json' : '/now.json';
 
 function boot(): void {
   markSeen();
@@ -49,8 +47,30 @@ function boot(): void {
   const chLinksEl = document.getElementById('ch-links')!;
   const railStops = Array.from(document.querySelectorAll<HTMLButtonElement>('.rail-stop'));
   const btnSound = document.getElementById('btn-sound') as HTMLButtonElement;
-  const liveSongEl = document.getElementById('live-song') as HTMLAnchorElement;
-  const liveDotEl = document.getElementById('live-dot')!;
+
+  // The works: from the page data (the site writes them at each publish), placed on the arc by works.ts.
+  const works = readWorks();
+  const arc = layoutWorks(works);
+  stage.setWorks(arc.nodes, arc.tailPoints);
+  const fillCount = (text: string) => text.replace('{works}', String(works.length));
+  for (const c of CHAPTERS) {
+    c.lensCaption = fillCount(c.lensCaption);
+    for (const l of c.links) l.label = fillCount(l.label);
+  }
+  // Canvas dots cannot take focus: the same links as a list for screen readers and keyboards.
+  const worksList = document.getElementById('works-list');
+  if (worksList) {
+    worksList.replaceChildren(
+      ...arc.nodes.map((n) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = n.url;
+        a.textContent = n.kind === 'phd' ? n.label : `${n.year} · ${n.label}`;
+        li.append(a);
+        return li;
+      })
+    );
+  }
 
   let renderedChapterIdx = 0;
   let lastTopHex = '';
@@ -78,7 +98,8 @@ function boot(): void {
       chLinksEl.innerHTML = c.links
         .map((l) => {
           const attrs = l.external ? ' target="_blank" rel="noopener"' : '';
-          return `<a href="${l.href}"${attrs}>${l.label}<span aria-hidden="true"> ↗</span></a>`;
+          // ↗ only for another site (new tab); a site page opens in the same tab (→), as on htunteza.com
+          return `<a href="${l.href}"${attrs}>${l.label}<span aria-hidden="true"> ${l.external ? '↗' : '→'}</span></a>`;
         })
         .join('');
     } else {
@@ -240,7 +261,33 @@ function boot(): void {
     { passive: true }
   );
 
+  /** Act IV: the work dot under the point, if any (a small radius, so a tap that steers the lens rarely hits one). */
+  const dotAt = (x: number, y: number) => {
+    if (stage.currentU < 2.6) return null;
+    const r = PHONE.matches ? 14 : 10;
+    let best: (typeof stage.workHits)[number] | null = null;
+    let bestD = r;
+    for (const h of stage.workHits) {
+      const d = Math.hypot(h.x - x, h.y - y);
+      if (d <= bestD) {
+        best = h;
+        bestD = d;
+      }
+    }
+    return best;
+  };
+  canvas.addEventListener('mousemove', (e) => {
+    const hit = dotAt(e.clientX, e.clientY);
+    canvas.style.cursor = hit ? 'pointer' : '';
+    canvas.title = hit ? hit.label : '';
+  });
+
   canvas.addEventListener('click', (e) => {
+    const dot = dotAt(e.clientX, e.clientY);
+    if (dot) {
+      location.href = dot.url;
+      return;
+    }
     const hitDuck = stage.pokeAt(e.clientX, e.clientY);
     if (hitDuck) {
       quackCount++;
@@ -383,21 +430,6 @@ function boot(): void {
     }
   });
 
-  // Live "Last played" line from /now.json. Without data it keeps "Last played: -----" from index.html.
-  fetch(NOW_URL)
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
-      const l = data?.listening?.data;
-      if (l?.track && l?.artist) {
-        const cleanArtist = String(l.artist).split('•')[0].trim() || String(l.artist);
-        const isPlaying = Boolean(l.now_playing);
-        liveDotEl.hidden = !isPlaying;
-        const prefix = isPlaying ? 'Playing' : 'Last played';
-        liveSongEl.textContent = `${prefix}: ${l.track} — ${cleanArtist}`;
-        liveSongEl.href = 'https://music.htunteza.com';
-      }
-    })
-    .catch(() => {});
 
   // Headless Verification & Studio Inspection Hook
   (window as unknown as Record<string, unknown>).__monograph = {

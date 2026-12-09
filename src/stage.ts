@@ -4,7 +4,8 @@
 // imputation bands), Trondheim (fjord relief, Y(1) vs Y(0) curves), Between (time-ordered arc of 16 works,
 // map of Myanmar, Thailand and Norway in the lens). The duck is drawn by sculpture.ts.
 
-import { CHAPTERS, PYINMANA_ORIGIN, WORK_NODES } from './chapters';
+import { CHAPTERS, PYINMANA_ORIGIN } from './chapters';
+import { type ArcNode, TAIL_DT, layoutWorks } from './works';
 import { buildPairedDentalCasts, renderDentalCast } from './dentition';
 import { drawDentalInstruments } from './instruments';
 import { drawPerioSheet } from './perio_chart';
@@ -211,6 +212,15 @@ export class SpatialStage {
   private lastMoving = true;
   /** City labels from the lens pass, drawn after the lens frame so the rim never trims them. */
   private lensLabels: Array<() => void> = [];
+  /** Act IV: the works on the arc (setWorks) and, after each draw, where their dots are (for clicks). */
+  private arcNodes: ArcNode[] = layoutWorks([]).nodes;
+  private tailPoints = 1;
+  workHits: Array<{ x: number; y: number; url: string; label: string }> = [];
+
+  setWorks(nodes: ArcNode[], tailPoints: number): void {
+    this.arcNodes = nodes;
+    this.tailPoints = tailPoints;
+  }
 
   private readonly dentalCasts = buildPairedDentalCasts();
   /** Probing depths per tooth (FDI → six sites), shared by the arch drawing and the perio chart. */
@@ -1642,7 +1652,28 @@ export class SpatialStage {
       y: S.top + S.height * 0.30,
     };
 
+    // After Trondheim (owner, 2026-12-09): the line leaves Trondheim in the direction it arrived, bends to the right
+    // and climbs a little, one step per point, so it grows only with works. It stops at the slot's right edge
+    // (the steps get shorter; the publish check warns before that).
+    const arriveLen = Math.max(1e-5, Math.hypot(pTrondheim.x - pCtrl2.x, pTrondheim.y - pCtrl2.y));
+    const arrive = { x: (pTrondheim.x - pCtrl2.x) / arriveLen, y: (pTrondheim.y - pCtrl2.y) / arriveLen };
+    const tailEndT = 1 + (this.tailPoints + 0.5) * TAIL_DT;
+    const tailRoom = Math.max(24, S.left + S.width - (isMobile ? 14 : 28) - pTrondheim.x);
+    const tailLen = Math.min(tailRoom, (this.tailPoints + 0.5) * (isMobile ? 24 : 44));
+    const tailRise = Math.min(tailLen * 0.22, Math.max(0, pTrondheim.y - S.top - 14));
+    const tailEnd = { x: pTrondheim.x + tailLen, y: pTrondheim.y - tailRise };
+    const tailC1 = { x: pTrondheim.x + arrive.x * tailLen * 0.4, y: pTrondheim.y + arrive.y * tailLen * 0.4 };
+    const tailC2 = { x: tailEnd.x - tailLen * 0.35, y: tailEnd.y };
+
     const evalSpine = (t: number): { x: number; y: number } => {
+      if (t > 1) {
+        const u = Math.min(1, (t - 1) / (tailEndT - 1));
+        const o = 1 - u;
+        return {
+          x: o * o * o * pTrondheim.x + 3 * o * o * u * tailC1.x + 3 * o * u * u * tailC2.x + u * u * u * tailEnd.x,
+          y: o * o * o * pTrondheim.y + 3 * o * o * u * tailC1.y + 3 * o * u * u * tailC2.y + u * u * u * tailEnd.y,
+        };
+      }
       if (t <= 0.34) {
         const uSeg = t / 0.34;
         const midX = lerp(pYangon.x, pBangkok.x, 0.45);
@@ -1668,7 +1699,7 @@ export class SpatialStage {
           uSeg * uSeg * uSeg * pTrondheim.y,
       };
     };
-    const spinePts = Array.from({ length: 65 }, (_, step) => evalSpine(step / 64));
+    const spinePts = Array.from({ length: 81 }, (_, step) => evalSpine((step / 80) * tailEndT));
 
     for (const aboveHorizon of [true, false]) {
       ctx.save();
@@ -1694,7 +1725,7 @@ export class SpatialStage {
           : 'rgba(255, 220, 0, 0.76)';
       ctx.lineWidth = insideLens ? 2.0 : 1.45;
       ctx.beginPath();
-      for (let step = 0; step <= 64; step++) {
+      for (let step = 0; step <= 80; step++) {
         const pt = spinePts[step];
         if (step === 0) ctx.moveTo(pt.x, pt.y);
         else ctx.lineTo(pt.x, pt.y);
@@ -1732,11 +1763,14 @@ export class SpatialStage {
     }
     const workScreen: WorkScreenNode[] = [];
 
-    for (let i = 0; i < WORK_NODES.length; i++) {
-      const wn = WORK_NODES[i];
+    const nodes = this.arcNodes;
+    if (!insideLens) this.workHits = [];
+    for (let i = 0; i < nodes.length; i++) {
+      const wn = nodes[i];
+      const major = wn.kind === 'journal' || wn.kind === 'phd';
       const base = evalSpine(wn.t);
       const pPrev = evalSpine(Math.max(0, wn.t - 0.015));
-      const pNext = evalSpine(Math.min(1, wn.t + 0.015));
+      const pNext = evalSpine(Math.min(tailEndT, wn.t + 0.015));
       const dx = pNext.x - pPrev.x;
       const dy = pNext.y - pPrev.y;
       const len = Math.max(1e-5, Math.hypot(dx, dy));
@@ -1760,25 +1794,40 @@ export class SpatialStage {
       ctx.lineTo(wx, wy);
       ctx.stroke();
 
-      const rNode = wn.major ? (insideLens ? 3.4 : 2.7) : insideLens ? 2.3 : 1.9;
-      ctx.fillStyle = onPaper
-        ? wn.major
-          ? '#BA0C2F'
-          : '#00205B'
-        : wn.major
-          ? '#FFDC00'
-          : '#EAF2FF';
-      ctx.beginPath();
-      ctx.arc(wx, wy, rNode, 0, Math.PI * 2);
-      ctx.fill();
-
-      if (wn.major) {
+      // Shape by type (owner, 2026-12-09): journal = large dot with a halo, talk = ring, other = small diamond,
+      // the PhD = a square on the line. The key is in the lens caption.
+      const ink = onPaper ? (major ? '#BA0C2F' : '#00205B') : major ? '#FFDC00' : '#EAF2FF';
+      const k = insideLens ? 1.2 : 1;
+      ctx.fillStyle = ink;
+      ctx.strokeStyle = ink;
+      if (wn.kind === 'journal') {
+        ctx.beginPath();
+        ctx.arc(wx, wy, 2.7 * k, 0, Math.PI * 2);
+        ctx.fill();
         ctx.strokeStyle = onPaper ? 'rgba(186, 12, 47, 0.45)' : 'rgba(255, 220, 0, 0.48)';
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.arc(wx, wy, rNode + 3.0, 0, Math.PI * 2);
+        ctx.arc(wx, wy, 2.7 * k + 3.0, 0, Math.PI * 2);
         ctx.stroke();
+      } else if (wn.kind === 'talk') {
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.arc(wx, wy, 2.6 * k, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (wn.kind === 'phd') {
+        const h = 3.6 * k;
+        ctx.fillRect(wx - h, wy - h, h * 2, h * 2);
+      } else {
+        const h = 2.8 * k;
+        ctx.beginPath();
+        ctx.moveTo(wx, wy - h);
+        ctx.lineTo(wx + h, wy);
+        ctx.lineTo(wx, wy + h);
+        ctx.lineTo(wx - h, wy);
+        ctx.closePath();
+        ctx.fill();
       }
+      if (!insideLens) this.workHits.push({ x: wx, y: wy, url: wn.url, label: `${wn.year} · ${wn.label}` });
 
       workScreen.push({
         idx: i,
@@ -1796,8 +1845,9 @@ export class SpatialStage {
       ctx.save();
       ctx.font = `500 ${isMobile ? '8px' : '9.5px'} "Atkinson Hyperlegible Mono", monospace`;
       ctx.textBaseline = 'middle';
-      for (const year of ['2023', '2025', '2027']) {
-        const node = WORK_NODES.find((w) => w.year === year);
+      // Trondheim's marker already says 2027 (the move); ticks mark two years on the Bangkok part.
+      for (const year of ['2023', '2025']) {
+        const node = nodes.find((w) => w.year === year && w.t < 1);
         if (!node) continue;
         const pt = evalSpine(node.t);
         if (pt.y > horizonY - 8) continue;
@@ -1864,8 +1914,8 @@ export class SpatialStage {
       const candidates = workScreen
         .filter((n) => n.distCenter < loupeR - 12)
         .sort((a, b) => {
-          const ma = WORK_NODES[a.idx].major ? -18 : 0;
-          const mb = WORK_NODES[b.idx].major ? -18 : 0;
+          const ma = nodes[a.idx].kind === 'journal' ? -18 : 0;
+          const mb = nodes[b.idx].kind === 'journal' ? -18 : 0;
           return a.distCenter + ma - (b.distCenter + mb);
         });
 
@@ -1873,9 +1923,10 @@ export class SpatialStage {
       const maxCallouts = isMobile ? 3 : 4;
       for (const n of candidates) {
         if (placedCount >= maxCallouts) break;
-        const wn = WORK_NODES[n.idx];
-        const label = isMobile ? `${wn.year} · ${wn.shortTag}` : `${wn.year} · ${wn.tag}`;
-        ctx.font = `${wn.major ? '600' : '500'} ${isMobile ? '7.6px' : '8.8px'} "Atkinson Hyperlegible Mono", monospace`;
+        const wn = nodes[n.idx];
+        const major = wn.kind === 'journal' || wn.kind === 'phd';
+        const label = wn.kind === 'phd' ? wn.label : `${wn.year} · ${wn.label}`;
+        ctx.font = `${major ? '600' : '500'} ${isMobile ? '7.6px' : '8.8px'} "Atkinson Hyperlegible Mono", monospace`;
         const textW = ctx.measureText(label).width;
         const textH = 11;
 
@@ -1908,7 +1959,7 @@ export class SpatialStage {
           ctx.lineWidth = 3.2;
           ctx.strokeStyle = n.onPaper ? 'rgba(255, 246, 179, 0.94)' : 'rgba(8, 28, 72, 0.92)';
           ctx.strokeText(label, opt.x0, opt.y);
-          ctx.fillStyle = n.onPaper ? '#00205B' : wn.major ? '#FFDC00' : '#F6F8FC';
+          ctx.fillStyle = n.onPaper ? '#00205B' : major ? '#FFDC00' : '#F6F8FC';
           ctx.fillText(label, opt.x0, opt.y);
           break;
         }
