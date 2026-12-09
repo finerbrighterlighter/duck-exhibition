@@ -72,7 +72,7 @@ export const CHAPTERS: ChapterSpec[] = [
     lat: 63.4305,
     lon: 10.3951,
     lensCaption: 'Counterfactual lens · Y(1) vs Y(0)',
-    headline: 'Fifty degrees north, thirty-three degrees colder.',
+    headline: 'Fifty degrees north, thirty degrees colder.',
     body:
       'PhD Fellow at NTNU (NorHead & aiD). Causal machine learning on Norwegian national registries to estimate how migraine treatments shape sick leave and everyday life.',
     links: [

@@ -89,7 +89,7 @@ function boot(): void {
   /** Put one act's headline, body and links into the caption (no other side effects). */
   function setCopy(idx: number): void {
     const c = CHAPTERS[idx];
-    // Keep hyphenated words (thirty-three) on one line.
+    // Keep hyphenated words (e.g. Uncertainty-aware) on one line.
     chHeadlineEl.replaceChildren(
       ...c.headline.split(/(\S+-\S+)/).map((part) => {
         if (!/\S-\S/.test(part)) return document.createTextNode(part);
