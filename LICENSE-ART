@@ -9,7 +9,8 @@ The code is MIT (see LICENSE). The other files have their own licences.
    distribute the wordmark. It comes from the house style.
 
 2. Duck mascot artwork
-   Files: public/favicon/, and the duck drawn by the code
+   Files: public/favicon.ico, public/favicon-*.png, public/apple-touch-icon.png
+   (the main site's favicons), and the duck drawn by the code
    Copyright (c) 2026 Htun Teza. Licensed under Creative Commons Attribution
    4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
    Suggested credit: Duck mascot by Htun Teza, CC BY 4.0

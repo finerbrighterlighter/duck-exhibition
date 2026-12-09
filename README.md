@@ -13,7 +13,7 @@
   <a href="LICENSE-ART"><img src="https://img.shields.io/badge/art-CC%20BY%204.0-00205b" alt="Duck artwork licence: CC BY 4.0"></a>
   <a href="LICENSE-ART"><img src="https://img.shields.io/badge/wordmark-all%20rights%20reserved-ba0c2f" alt="Wordmark: all rights reserved"></a>
   <a href="LICENSE-ART"><img src="https://img.shields.io/badge/fonts-OFL%201.1-00205b" alt="Fonts licence: SIL OFL 1.1"></a>
-  <img src="https://img.shields.io/badge/first%20load-78%20KB%20gzip-FFB13B" alt="First load: 78 KB gzip">
+  <img src="https://img.shields.io/badge/first%20load-77%20KB%20gzip-FFB13B" alt="First load: 77 KB gzip">
 </p>
 
 ![The four acts on desktop, tablet and phone](media/acts.jpg)
@@ -63,7 +63,7 @@ src/
   geography.ts     skylines and country outlines
   chapters.ts      the copy, links and work nodes (edit content here)
   audio.ts         optional chime and quack
-public/            index.html, styles.css (base), layouts.css (placement), fonts, favicon, wordmark
+public/            index.html, styles.css (base), layouts.css (placement), fonts, favicons (same as htunteza.com), wordmark
 tools/             build.mjs, verify.mjs, mockups.mjs, deps.mjs
 server.mjs         static server with gzip and a same-origin /now.json
 media/             README screenshot
@@ -88,7 +88,7 @@ media/             README screenshot
 
 Text uses the house-style typefaces: Atkinson Hyperlegible Next, and Atkinson Hyperlegible Mono for data labels. Both are subset to Latin with weights 400–800. A 0.5 KB font adds the → and ↗ arrows, which Atkinson does not have.
 
-The first load is about 78 KB gzip: fonts 40 KB, script 27 KB, and HTML, CSS, wordmark and favicon 11 KB. The scenes are drawn by code, so the page has no images apart from the wordmark and the favicon.
+The first load is about 77 KB gzip: fonts 40 KB, script 27 KB, and HTML, CSS, wordmark and favicon 10 KB. The scenes are drawn by code, so the page has no images apart from the wordmark and the favicon.
 
 ## Licences
 

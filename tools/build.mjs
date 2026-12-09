@@ -84,8 +84,7 @@ async function main() {
     'fonts/AtkinsonHyperlegibleNext.woff2',
     'fonts/AtkinsonHyperlegibleMono.woff2',
     'fonts/Arrows.woff2',
-    'favicon/favicon-32x32.png',
-    'favicon/duck.svg',
+    'favicon-32x32.png',
     'house-style/wordmark/single-navy.svg',
     'house-style/wordmark/single-white.svg',
   ]);
