@@ -329,6 +329,15 @@ async function main() {
   await wait(60);
   await assertZoneContrastAndSafariTint(page, 'Act IV Between', '#FFDC00', '#00205B', errors);
   await page.screenshot({ path: path.join(SHOTS, 'board-06-between.png') });
+  // Every work on the arc is a dot on screen (click target) and a link in #works-list.
+  const arcCheck = await page.evaluate(() => ({
+    hits: window.__monograph.hits().filter((h) => h.x >= 0 && h.x <= innerWidth && h.y >= 0 && h.y <= innerHeight).length,
+    links: document.querySelectorAll('#works-list a').length,
+    data: JSON.parse(document.getElementById('exhibition-data').textContent).works.length,
+  }));
+  if (arcCheck.hits !== arcCheck.links || arcCheck.links !== arcCheck.data + 1) {
+    errors.push(`Act IV: dots ${arcCheck.hits}, links ${arcCheck.links}, works ${arcCheck.data} (+1 PhD point): ${JSON.stringify(arcCheck)}`);
+  }
 
   // 06b. Act IV: Between — Loupe over Norway Fjord Country Outline!
   await page.evaluate(() => {

@@ -433,6 +433,8 @@ function boot(): void {
 
   // Headless Verification & Studio Inspection Hook
   (window as unknown as Record<string, unknown>).__monograph = {
+    /** Act IV: the work dots on screen after the last draw (url, label, x, y). */
+    hits: () => stage.workHits,
     setChapter: (idx: number, immediate = false) => {
       stage.setChapter(idx, immediate);
       if (immediate) stage.renderImmediate();
