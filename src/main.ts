@@ -406,6 +406,12 @@ function boot(): void {
     });
   });
 
+  // Sound is on by default: open the audio context on the first tap, click or key (browser rule).
+  const unlockAudio = () => audio.unlock();
+  for (const ev of ['pointerdown', 'keydown', 'touchend'] as const) {
+    window.addEventListener(ev, unlockAudio, { once: true, passive: true });
+  }
+
   btnSound.addEventListener('click', () => {
     const muted = audio.toggleMute();
     btnSound.setAttribute('aria-pressed', muted ? 'false' : 'true');

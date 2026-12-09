@@ -1,4 +1,4 @@
-// Sound: off by default. When on, a short chime plays on each act change and a quack on a duck tap
+// Sound: on by default (owner, 2026-12-09); the Sound button turns it off. When on, a short chime plays on each act change and a quack on a duck tap
 // (the quack file comes from the optional private-assets/ folder).
 
 const CHAPTER_FREQS = [523.25, 392.0, 587.33, 440.0]; // C5, G4, D5, A4
@@ -6,7 +6,15 @@ const CHAPTER_FREQS = [523.25, 392.0, 587.33, 440.0]; // C5, G4, D5, A4
 export class MonographAudio {
   private ctx: AudioContext | null = null;
   private quackEl: HTMLAudioElement | null = null;
-  muted = true;
+  muted = false;
+
+  /** Browsers start audio only after a tap, click or key. main.ts calls this on the first one, so the
+   * chimes that scrolling plays later can sound. */
+  unlock(): void {
+    if (this.muted) return;
+    const ctx = this.ensureContext();
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+  }
 
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
