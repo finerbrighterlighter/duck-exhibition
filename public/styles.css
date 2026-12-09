@@ -192,30 +192,38 @@ html.is-zoomed #stage-canvas {
   gap: 16px;
 }
 
-.wordmark {
+/* The bar mark follows htunteza.com (duck_station lib/lockup.ts): the single-line lockup, 28 px tall;
+ * at 760 px and below the logo duck alone, 27 px. Yellow ground: the one-colour navy mark (no yellow beak
+ * on yellow). Navy or dark ground: the white mark. main.ts sets data-top-ink from the ground. */
+.mark {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
-  padding-block: 4px;
 }
 
-.wordmark-img {
-  display: block;
-  height: 19px;
+.mark-img {
+  display: none;
   width: auto;
+  height: 28px;
 }
 
-html[data-top-ink="paper"] .wordmark-navy {
+html[data-top-ink="paper"] .mark-lockup.mark-paper,
+html[data-top-ink="dark"] .mark-lockup.mark-dark {
   display: block;
 }
-html[data-top-ink="paper"] .wordmark-white {
-  display: none;
-}
-html[data-top-ink="dark"] .wordmark-navy {
-  display: none;
-}
-html[data-top-ink="dark"] .wordmark-white {
-  display: block;
+
+@media (max-width: 760px) {
+  .mark-img {
+    height: 27px;
+  }
+  html[data-top-ink="paper"] .mark-lockup.mark-paper,
+  html[data-top-ink="dark"] .mark-lockup.mark-dark {
+    display: none;
+  }
+  html[data-top-ink="paper"] .mark-duck.mark-paper,
+  html[data-top-ink="dark"] .mark-duck.mark-dark {
+    display: block;
+  }
 }
 
 .sound-toggle {
@@ -429,10 +437,6 @@ html[data-top-ink="dark"] .sound-toggle[aria-pressed="true"] .sound-pip {
     padding-inline:
       max(16px, env(safe-area-inset-left, 0px))
       max(16px, env(safe-area-inset-right, 0px));
-  }
-
-  .wordmark-img {
-    height: 17px;
   }
 
   .sound-toggle {

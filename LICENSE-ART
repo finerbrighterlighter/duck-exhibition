@@ -3,10 +3,10 @@ Licences for the non-code files in this repository
 
 The code is MIT (see LICENSE). The other files have their own licences.
 
-1. Wordmark
-   Files: public/house-style/wordmark/
+1. Marks: lockup and logo duck
+   Files: public/house-style/lockup/, public/house-style/logo/
    All rights reserved, Htun Teza. No licence is granted to copy, change or
-   distribute the wordmark. It comes from the house style.
+   distribute these marks. They come from the house style.
 
 2. Duck mascot artwork
    Files: public/favicon.ico, public/favicon-*.png, public/apple-touch-icon.png

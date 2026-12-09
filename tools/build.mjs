@@ -85,8 +85,10 @@ async function main() {
     'fonts/AtkinsonHyperlegibleMono.woff2',
     'fonts/Arrows.woff2',
     'favicon-32x32.png',
-    'house-style/wordmark/single-navy.svg',
-    'house-style/wordmark/single-white.svg',
+    'house-style/lockup/lockup-single-mono-navy.svg',
+    'house-style/lockup/lockup-single-white.svg',
+    'house-style/logo/duck-mono-navy.svg',
+    'house-style/logo/duck-white.svg',
   ]);
 
   console.log('\nDuck Board Build Size Audit:');

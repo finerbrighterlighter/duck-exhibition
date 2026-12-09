@@ -23,8 +23,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preload" href="/house-style/wordmark/single-navy.svg" as="image" type="image/svg+xml" />
-  <link rel="preload" href="/house-style/wordmark/single-white.svg" as="image" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css?v=11" />
   <link rel="stylesheet" href="/layouts.css?v=5" />
 </head>
@@ -38,11 +36,14 @@
   <!-- Faint paper grain, inset from the top and bottom edges so iOS Safari samples the solid bars. -->
   <div class="paper-grain" aria-hidden="true"></div>
 
-  <!-- Header: wordmark (links to htunteza.com) and the Sound toggle. Solid colour tints the iOS status bar. -->
+  <!-- Header: the house-style mark as on htunteza.com (lockup; logo duck alone on phones), one-colour navy on
+       yellow and white on navy/dark, plus the Sound toggle. Solid colour tints the iOS status bar. -->
   <header class="top-bar" id="top-bar">
-    <a class="wordmark" href="https://htunteza.com/" aria-label="Htun Teza — htunteza.com">
-      <img class="wordmark-img wordmark-navy" src="/house-style/wordmark/single-navy.svg" alt="Htun Teza" width="98" height="20" />
-      <img class="wordmark-img wordmark-white" src="/house-style/wordmark/single-white.svg" alt="Htun Teza" width="98" height="20" />
+    <a class="mark" href="https://htunteza.com/" aria-label="htun teza, home: htunteza.com">
+      <img class="mark-img mark-lockup mark-paper" src="/house-style/lockup/lockup-single-mono-navy.svg" alt="" width="162" height="28" />
+      <img class="mark-img mark-lockup mark-dark" src="/house-style/lockup/lockup-single-white.svg" alt="" width="162" height="28" />
+      <img class="mark-img mark-duck mark-paper" src="/house-style/logo/duck-mono-navy.svg" alt="" width="34" height="27" />
+      <img class="mark-img mark-duck mark-dark" src="/house-style/logo/duck-white.svg" alt="" width="34" height="27" />
     </a>
 
     <button type="button" class="sound-toggle" id="btn-sound" aria-pressed="false" aria-label="Toggle sound">

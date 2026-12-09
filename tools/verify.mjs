@@ -2,7 +2,7 @@
 // Headless checks (puppeteer) on desktop, laptop, tablet and phone sizes:
 // - iOS Safari top and bottom bar tint: solid #top-bar / #bottom-dock / html / body colours and theme-color
 //   match each act; no overflow:hidden on html or body.
-// - No page errors; contrast >= 8:1 for the wordmark, Sound button, headline and active act stop, measured
+// - No page errors; contrast >= 8:1 for the bar mark, Sound button, headline and active act stop, measured
 //   against the ground behind each; headline does not move between acts; caption sits between the scene and
 //   the dock; the default lens stays inside the scene; phone touch targets >= 44 px.
 // - Saves screenshots to /tmp/duck_board_shots (SHOTS_DIR overrides).
@@ -96,8 +96,10 @@ async function assertZoneContrastAndSafariTint(page, label, expectedTopHex, expe
       const soundFg = getComputedStyle(document.getElementById('btn-sound')).color;
       const hl = getComputedStyle(document.querySelector('.chapter-headline')).color;
       const rs = getComputedStyle(document.querySelector('.rail-stop.is-active')).color;
-      const navyWmVis = getComputedStyle(document.querySelector('.wordmark-navy')).display !== 'none';
-      const whiteWmVis = getComputedStyle(document.querySelector('.wordmark-white')).display !== 'none';
+      // The bar shows exactly one mark: a paper one (one-colour navy) or a dark one (white).
+      const shown = [...document.querySelectorAll('.mark-img')].filter((el) => getComputedStyle(el).display !== 'none');
+      const navyWmVis = shown.length === 1 && shown[0].classList.contains('mark-paper');
+      const whiteWmVis = shown.length === 1 && shown[0].classList.contains('mark-dark');
       const wmHex = navyWmVis && !whiteWmVis ? '#00205B' : whiteWmVis && !navyWmVis ? '#FFFFFF' : '#FF00FF';
 
       // The caption and the ruler can sit on either side of the horizon, so measure
@@ -172,7 +174,7 @@ async function assertStructuralStability(page, label, errors) {
         dockTop: Math.round(dock.top * 10) / 10,
         horizonY: Math.round((st.horizonY ?? 9999) * 10) / 10,
         loupe: st.loupe,
-        wordmarkHref: document.querySelector('.wordmark')?.getAttribute('href'),
+        wordmarkHref: document.querySelector('.mark')?.getAttribute('href'),
         topBarLinkCount: document.querySelectorAll('#top-bar a').length,
         coords,
       };
@@ -182,7 +184,7 @@ async function assertStructuralStability(page, label, errors) {
       errors.push(`Live temperature telemetry still present at ${label}: "${metrics.coords}"`);
     }
     if (metrics.wordmarkHref !== 'https://htunteza.com/' || metrics.topBarLinkCount !== 1) {
-      errors.push(`Expected only wordmark linking to https://htunteza.com/ in #top-bar at ${label}: ${JSON.stringify(metrics)}`);
+      errors.push(`Expected only the bar mark linking to https://htunteza.com/ in #top-bar at ${label}: ${JSON.stringify(metrics)}`);
     }
     // The caption sits between the scene and the dock.
     if (metrics.cardTop < metrics.slot.bottom - 1 || metrics.cardBottom > metrics.dockTop + 1) {

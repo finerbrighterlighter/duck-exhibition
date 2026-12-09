@@ -11,9 +11,9 @@
   <img src="https://img.shields.io/badge/canvas2d-no%20libraries-00205b" alt="Canvas2D, no libraries">
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-00205b" alt="Code licence: MIT"></a>
   <a href="LICENSE-ART"><img src="https://img.shields.io/badge/art-CC%20BY%204.0-00205b" alt="Duck artwork licence: CC BY 4.0"></a>
-  <a href="LICENSE-ART"><img src="https://img.shields.io/badge/wordmark-all%20rights%20reserved-ba0c2f" alt="Wordmark: all rights reserved"></a>
+  <a href="LICENSE-ART"><img src="https://img.shields.io/badge/marks-all%20rights%20reserved-ba0c2f" alt="Marks: all rights reserved"></a>
   <a href="LICENSE-ART"><img src="https://img.shields.io/badge/fonts-OFL%201.1-00205b" alt="Fonts licence: SIL OFL 1.1"></a>
-  <img src="https://img.shields.io/badge/first%20load-77%20KB%20gzip-FFB13B" alt="First load: 77 KB gzip">
+  <img src="https://img.shields.io/badge/first%20load-78%20KB%20gzip-FFB13B" alt="First load: 78 KB gzip">
 </p>
 
 ![The four acts on desktop, tablet and phone](media/acts.jpg)
@@ -63,7 +63,7 @@ src/
   geography.ts     skylines and country outlines
   chapters.ts      the copy, links and work nodes (edit content here)
   audio.ts         optional chime and quack
-public/            index.html, styles.css (base), layouts.css (placement), fonts, favicons (same as htunteza.com), wordmark
+public/            index.html, styles.css (base), layouts.css (placement), fonts, favicons and bar marks (same as htunteza.com)
 tools/             build.mjs, verify.mjs, mockups.mjs, deps.mjs
 server.mjs         static server with gzip and a same-origin /now.json
 media/             README screenshot
@@ -88,8 +88,8 @@ media/             README screenshot
 
 Text uses the house-style typefaces: Atkinson Hyperlegible Next, and Atkinson Hyperlegible Mono for data labels. Both are subset to Latin with weights 400–800. A 0.5 KB font adds the → and ↗ arrows, which Atkinson does not have.
 
-The first load is about 77 KB gzip: fonts 40 KB, script 27 KB, and HTML, CSS, wordmark and favicon 10 KB. The scenes are drawn by code, so the page has no images apart from the wordmark and the favicon.
+The first load is about 78 KB gzip: fonts 40 KB, script 27 KB, and HTML, CSS, bar marks and favicon 11 KB. The scenes are drawn by code, so the page has no images apart from the bar marks and the favicon.
 
 ## Licences
 
-The code is MIT, see [LICENSE](LICENSE). The wordmark is all rights reserved. The duck artwork and the screenshots are CC BY 4.0. The fonts are SIL Open Font License 1.1. See [LICENSE-ART](LICENSE-ART) for details.
+The code is MIT, see [LICENSE](LICENSE). The house-style marks (lockup and logo duck) are all rights reserved. The duck artwork and the screenshots are CC BY 4.0. The fonts are SIL Open Font License 1.1. See [LICENSE-ART](LICENSE-ART) for details.
