@@ -1,0 +1,24 @@
+{
+  "name": "duck-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Between Observations: a one-page, four-act canvas poster of a path from Yangon to Bangkok to Trondheim.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Htun Teza",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node server.mjs",
+    "verify": "node tools/verify.mjs",
+    "mockups": "node tools/mockups.mjs",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "puppeteer": "^25.19.0",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

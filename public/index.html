@@ -1,0 +1,116 @@
+<!doctype html>
+<html
+  lang="en"
+  data-top-ink="paper"
+  data-ed-ink="paper"
+  data-dock-ink="paper"
+>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Htun Teza — Between Observations</title>
+  <meta name="description" content="From clinical dentistry in Yangon to 100,000-patient cohorts in Bangkok and causal machine learning in Trondheim." />
+  <meta name="theme-color" content="#FFDC00" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:title" content="Htun Teza" />
+  <meta property="og:description" content="understanding when, why, and how health data can be responsibly reused" />
+  <meta property="og:type" content="website" />
+  <link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/AtkinsonHyperlegibleMono.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="/favicon/duck.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+  <link rel="preload" href="/house-style/wordmark/single-navy.svg" as="image" type="image/svg+xml" />
+  <link rel="preload" href="/house-style/wordmark/single-white.svg" as="image" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css?v=11" />
+  <link rel="stylesheet" href="/layouts.css?v=5" />
+</head>
+<body>
+  <a class="skip" href="#monograph">Skip to story</a>
+
+  <!-- Canvas: all four acts and the lens. The scene draws inside #stage-slot. -->
+  <canvas id="stage-canvas" aria-hidden="true"></canvas>
+  <div id="stage-slot" aria-hidden="true"></div>
+
+  <!-- Faint paper grain, inset from the top and bottom edges so iOS Safari samples the solid bars. -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Header: wordmark (links to htunteza.com) and the Sound toggle. Solid colour tints the iOS status bar. -->
+  <header class="top-bar" id="top-bar">
+    <a class="wordmark" href="https://htunteza.com/" aria-label="Htun Teza — htunteza.com">
+      <img class="wordmark-img wordmark-navy" src="/house-style/wordmark/single-navy.svg" alt="Htun Teza" width="98" height="20" />
+      <img class="wordmark-img wordmark-white" src="/house-style/wordmark/single-white.svg" alt="Htun Teza" width="98" height="20" />
+    </a>
+
+    <button type="button" class="sound-toggle" id="btn-sound" aria-pressed="false" aria-label="Toggle sound">
+      <span class="sound-pip" aria-hidden="true"></span>
+      <span>Sound</span>
+    </button>
+  </header>
+
+  <!-- Caption: kicker, headline, body and links for the current act. -->
+  <main id="monograph" class="editorial-placard" tabindex="-1">
+    <article class="editorial-inner" id="editorial-card" aria-live="polite">
+      <p class="chapter-kicker" id="live-coords">01 / 04 · From Pyinmana · Yangon · 2012–2019 · BDS</p>
+      <h1 class="chapter-headline" id="ch-headline">Six sites on every tooth.</h1>
+      <p class="chapter-body" id="ch-body">
+        From Pyinmana to dental school in Yangon. Measuring six periodontal sites per tooth on rural field trips showed what clinical effort alone couldn’t solve: incomplete reality.
+      </p>
+      <div class="chapter-links" id="ch-links">
+        <a href="https://htunteza.com/posts/I_was_a_dentist/">I was a dentist<span aria-hidden="true"> ↗</span></a>
+        <a href="https://htunteza.com/posts/third_publication/">Master’s thesis<span aria-hidden="true"> ↗</span></a>
+      </div>
+    </article>
+  </main>
+
+  <!-- Dock: act ruler (a capsule on phones) and the "Last played" line. Solid colour tints the iOS bottom bar. -->
+  <footer class="bottom-dock" id="bottom-dock">
+    <nav class="act-scrubber" aria-label="Chapters">
+      <ol class="rail-list">
+        <li>
+          <button type="button" class="rail-stop is-active" data-act="0" aria-current="step">
+            <span class="stop-name">Yangon</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="rail-stop" data-act="1">
+            <span class="stop-name">Bangkok</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="rail-stop" data-act="2">
+            <span class="stop-name">Trondheim</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="rail-stop" data-act="3">
+            <span class="stop-name">Between</span>
+          </button>
+        </li>
+      </ol>
+    </nav>
+
+    <div class="dock-meta">
+      <div class="live-pulse">
+        <span class="pulse-dot" id="live-dot" hidden aria-hidden="true"></span>
+        <a class="pulse-song" id="live-song" href="https://music.htunteza.com" target="_blank" rel="noopener">Last played: -----</a>
+      </div>
+      <p class="gesture-hint" id="gesture-hint">Drag lens · Scroll or keys 1–4 · Tap duck</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <section class="noscript-sheet">
+      <h2>Htun Teza</h2>
+      <p>understanding when, why, and how health data can be responsibly reused</p>
+      <p><strong>01 · Yangon (2012–2019, from Pyinmana):</strong> Bachelor of Dental Surgery, University of Dental Medicine, Yangon.</p>
+      <p><strong>02 · Bangkok (2019–2027):</strong> MSc in Data Science for Healthcare and Graduate Research Assistant in Clinical Epidemiology and Biostatistics, Mahidol University.</p>
+      <p><strong>03 · Trondheim (From 2027):</strong> PhD Research Fellow at NTNU (NorHead &amp; aiD), studying causal machine learning for migraine treatments.</p>
+    </section>
+  </noscript>
+
+  <script src="/app.js?v=9" defer></script>
+</body>
+</html>
