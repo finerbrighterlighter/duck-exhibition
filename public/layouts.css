@@ -163,15 +163,10 @@ html .chapter-links {
   html {
     --cap: clamp(230px, 34dvh, 280px);
   }
-  /* --pill-b: the act pill's bottom edge. iOS Safari 26 floats its toolbar (about 80 px with the home
-   * indicator) over the page, so on iOS the pill stays at least 88 px up (owner, 2026-12-09: no overlap). */
+  /* --pill-b: the act pill's bottom edge. iOS Safari 26 already ends the layout viewport above its floating
+   * toolbar, so no extra iOS padding (owner's iPhone, 2026-12-09: an 88 px floor left a large gap). */
   html {
     --pill-b: calc(1rem + env(safe-area-inset-bottom, 0px));
-  }
-  @supports (-webkit-touch-callout: none) {
-    html {
-      --pill-b: max(88px, calc(1rem + env(safe-area-inset-bottom, 0px)));
-    }
   }
   html #stage-slot {
     top: calc(42px + 6px + env(safe-area-inset-top, 0px));
