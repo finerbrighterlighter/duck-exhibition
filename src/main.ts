@@ -65,7 +65,7 @@ function boot(): void {
         const li = document.createElement('li');
         const a = document.createElement('a');
         a.href = n.url;
-        a.textContent = n.kind === 'phd' ? n.label : `${n.year} · ${n.label}`;
+        a.textContent = `${n.year} · ${n.label}`;
         li.append(a);
         return li;
       })

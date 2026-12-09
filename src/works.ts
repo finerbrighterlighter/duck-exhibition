@@ -7,8 +7,7 @@
 //   Yangon -> Bangkok      before 2019
 //   Bangkok -> Trondheim   2019 to 2026
 //   after Trondheim        from 2027: a line that leaves Trondheim to the right and climbs a little. It grows by one
-//                          step per work (not with time), so it is only as long as its works.
-// The first point after Trondheim is the PhD at NTNU (links to About).
+//                          step per work (not with time), so it is only as long as its works; no works, no line.
 
 export interface SiteWork {
   slug: string;
@@ -18,8 +17,8 @@ export interface SiteWork {
   label: string; // the admin "Exhibition label" (18 characters at most)
 }
 
-/** Dot shape: journal = large filled dot, talk = ring, other = small diamond, phd = the NTNU point. */
-export type WorkKind = 'journal' | 'talk' | 'other' | 'phd';
+/** Dot shape: journal = large filled dot, talk = ring, other = small diamond. Degrees get no dot (owner, 2026-12-09). */
+export type WorkKind = 'journal' | 'talk' | 'other';
 
 export interface ArcNode {
   /** Position along the arc: 0 Yangon, 0.34 Bangkok, 1 Trondheim, above 1 the line after Trondheim. */
@@ -39,8 +38,6 @@ const TO_BANGKOK = '2019-01-01';
 const TO_TRONDHEIM = '2027-01-01';
 /** Each part of the arc keeps its ends free for the city markers. */
 const PARTS = { yangon: [0.1, 0.27], bangkok: [0.4, 0.94] } as const;
-
-export const PHD_NODE: Omit<ArcNode, 't' | 'offset'> = { year: '2027', label: 'PhD · NTNU', kind: 'phd', url: '/about/' };
 
 export function kindOf(type: string): WorkKind {
   if (type === 'journal') return 'journal';
@@ -78,10 +75,10 @@ export function layoutWorks(works: SiteWork[]): { nodes: ArcNode[]; tailPoints: 
     sorted.filter((w) => w.date >= TO_BANGKOK && w.date < TO_TRONDHEIM),
     PARTS.bangkok
   );
-  const after = [PHD_NODE, ...sorted.filter((w) => w.date >= TO_TRONDHEIM).map(node)].map((n, k) => ({
-    ...n,
+  const after = sorted.filter((w) => w.date >= TO_TRONDHEIM).map((w, k) => ({
+    ...node(w),
     t: 1 + (k + 1) * TAIL_DT,
-    offset: k === 0 ? 0 : side(k),
+    offset: side(k),
   }));
   return { nodes: [...yangon, ...bangkok, ...after], tailPoints: after.length };
 }

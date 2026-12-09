@@ -214,7 +214,7 @@ export class SpatialStage {
   private lensLabels: Array<() => void> = [];
   /** Act IV: the works on the arc (setWorks) and, after each draw, where their dots are (for clicks). */
   private arcNodes: ArcNode[] = layoutWorks([]).nodes;
-  private tailPoints = 1;
+  private tailPoints = 0;
   workHits: Array<{ x: number; y: number; url: string; label: string }> = [];
 
   setWorks(nodes: ArcNode[], tailPoints: number): void {
@@ -1238,7 +1238,7 @@ export class SpatialStage {
     }
     ctx.fillStyle = 'rgba(195, 216, 255, 0.52)';
     ctx.textAlign = 'right';
-    ctx.fillText('2026 · 100K COHORT', xEnd, axisY - 5);
+    ctx.fillText('2026 · RWD COHORT', xEnd, axisY - 5);
     ctx.textAlign = 'left';
 
     const waveScale = isMobile ? 0.68 : 1.0;
@@ -1657,7 +1657,7 @@ export class SpatialStage {
     // (the steps get shorter; the publish check warns before that).
     const arriveLen = Math.max(1e-5, Math.hypot(pTrondheim.x - pCtrl2.x, pTrondheim.y - pCtrl2.y));
     const arrive = { x: (pTrondheim.x - pCtrl2.x) / arriveLen, y: (pTrondheim.y - pCtrl2.y) / arriveLen };
-    const tailEndT = 1 + (this.tailPoints + 0.5) * TAIL_DT;
+    const tailEndT = this.tailPoints > 0 ? 1 + (this.tailPoints + 0.5) * TAIL_DT : 1;
     const tailRoom = Math.max(24, S.left + S.width - (isMobile ? 14 : 28) - pTrondheim.x);
     const tailLen = Math.min(tailRoom, (this.tailPoints + 0.5) * (isMobile ? 24 : 44));
     const tailRise = Math.min(tailLen * 0.22, Math.max(0, pTrondheim.y - S.top - 14));
@@ -1767,7 +1767,7 @@ export class SpatialStage {
     if (!insideLens) this.workHits = [];
     for (let i = 0; i < nodes.length; i++) {
       const wn = nodes[i];
-      const major = wn.kind === 'journal' || wn.kind === 'phd';
+      const major = wn.kind === 'journal';
       const base = evalSpine(wn.t);
       const pPrev = evalSpine(Math.max(0, wn.t - 0.015));
       const pNext = evalSpine(Math.min(tailEndT, wn.t + 0.015));
@@ -1794,8 +1794,8 @@ export class SpatialStage {
       ctx.lineTo(wx, wy);
       ctx.stroke();
 
-      // Shape by type (owner, 2026-12-09): journal = large dot with a halo, talk = ring, other = small diamond,
-      // the PhD = a square on the line. The key is in the lens caption.
+      // Shape by type (owner, 2026-12-09): journal = large dot with a halo, talk = ring, other = small diamond;
+      // the key is in the lens caption.
       const ink = onPaper ? (major ? '#BA0C2F' : '#00205B') : major ? '#FFDC00' : '#EAF2FF';
       const k = insideLens ? 1.2 : 1;
       ctx.fillStyle = ink;
@@ -1814,9 +1814,6 @@ export class SpatialStage {
         ctx.beginPath();
         ctx.arc(wx, wy, 2.6 * k, 0, Math.PI * 2);
         ctx.stroke();
-      } else if (wn.kind === 'phd') {
-        const h = 3.6 * k;
-        ctx.fillRect(wx - h, wy - h, h * 2, h * 2);
       } else {
         const h = 2.8 * k;
         ctx.beginPath();
@@ -1924,8 +1921,8 @@ export class SpatialStage {
       for (const n of candidates) {
         if (placedCount >= maxCallouts) break;
         const wn = nodes[n.idx];
-        const major = wn.kind === 'journal' || wn.kind === 'phd';
-        const label = wn.kind === 'phd' ? wn.label : `${wn.year} · ${wn.label}`;
+        const major = wn.kind === 'journal';
+        const label = `${wn.year} · ${wn.label}`;
         ctx.font = `${major ? '600' : '500'} ${isMobile ? '7.6px' : '8.8px'} "Atkinson Hyperlegible Mono", monospace`;
         const textW = ctx.measureText(label).width;
         const textH = 11;

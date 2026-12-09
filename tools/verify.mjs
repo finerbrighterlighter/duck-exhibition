@@ -335,8 +335,8 @@ async function main() {
     links: document.querySelectorAll('#works-list a').length,
     data: JSON.parse(document.getElementById('exhibition-data').textContent).works.length,
   }));
-  if (arcCheck.hits !== arcCheck.links || arcCheck.links !== arcCheck.data + 1) {
-    errors.push(`Act IV: dots ${arcCheck.hits}, links ${arcCheck.links}, works ${arcCheck.data} (+1 PhD point): ${JSON.stringify(arcCheck)}`);
+  if (arcCheck.hits !== arcCheck.links || arcCheck.links !== arcCheck.data) {
+    errors.push(`Act IV: dots ${arcCheck.hits}, links ${arcCheck.links}, works ${arcCheck.data} : ${JSON.stringify(arcCheck)}`);
   }
 
   // 06b. Act IV: Between — Loupe over Norway Fjord Country Outline!

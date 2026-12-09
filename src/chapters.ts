@@ -51,7 +51,7 @@ export const CHAPTERS: ChapterSpec[] = [
     lensCaption: 'Imputation lens · uneven EHR follow-up',
     headline: 'What one hospital cannot see.',
     body:
-      'MSc at Mahidol, then five years as a GRA with Ramathibodi’s Data Janitors — turning routine records into 100,000-patient cohorts and imputing gaps between visits.',
+      'MSc at Mahidol, then five years as a GRA with Ramathibodi’s Data Janitors — turning routine records into large RWD cohorts and imputing gaps between visits.',
     links: [
       {
         label: 'CEB Warehouse',
