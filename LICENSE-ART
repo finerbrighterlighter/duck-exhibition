@@ -5,8 +5,8 @@ The code is MIT (see LICENSE). The other files have their own licences.
 
 1. Marks: lockup and logo duck
    Files: public/house-style/lockup/, public/house-style/logo/
-   All rights reserved, Htun Teza. No licence is granted to copy, change or
-   distribute these marks. They come from the house style.
+   All rights reserved, Htun Teza. Htun Teza grants no licence to copy, change
+   or distribute these marks. The marks come from the house style.
 
 2. Duck mascot artwork
    Files: public/favicon.ico, public/favicon-*.png, public/apple-touch-icon.png
@@ -17,13 +17,13 @@ The code is MIT (see LICENSE). The other files have their own licences.
 
 3. Screenshots and the README duck (between-navy, from the duck mascot kit)
    Files: media/
-   Copyright (c) 2026 Htun Teza. CC BY 4.0, as item 2.
+   Copyright (c) 2026 Htun Teza. CC BY 4.0, the same as item 2.
 
 4. Fonts (SIL Open Font License 1.1)
    Files: public/fonts/
    - AtkinsonHyperlegibleNext.woff2, AtkinsonHyperlegibleMono.woff2:
      Atkinson Hyperlegible Next and Mono, copyright 2020-2024 The Atkinson
      Hyperlegible Next / Mono Project Authors (Braille Institute), the same
-     files as htunteza.com. Licence texts next to the fonts.
+     files as htunteza.com. The licence texts are next to the fonts.
    - Arrows.woff2: two glyphs (U+2192, U+2197) cut from Adwaita Mono, which is
-     based on Iosevka by Renzhi Li. Licence text in Arrows-OFL.txt.
+     based on Iosevka by Renzhi Li. The licence text is in Arrows-OFL.txt.
