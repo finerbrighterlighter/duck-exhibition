@@ -91,7 +91,7 @@ export const CHAPTERS: ChapterSpec[] = [
     lat: 63.4305,
     lon: 10.3951,
     lensCaption: 'Synthesis lens · {works} works · ● paper ○ talk ◆ other',
-    headline: 'Swims, not like a fish. Walks, not like a chicken.',
+    headline: 'Swims, not like a fish. Flies, not like a bird.',
     body:
       'Dentistry, biostatistics, health data science — built for the boundary between clinical reality and statistical rigour.',
     links: [
