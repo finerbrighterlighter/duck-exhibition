@@ -109,12 +109,14 @@ html[data-ed-ink="dark"] {
 }
 
 html[data-dock-ink="paper"] {
+  --dock-fg: #00205B;
   --dock-muted: rgba(0, 32, 91, 0.78);
   --dock-line: rgba(0, 32, 91, 0.22);
   --dock-accent: #BA0C2F;
   --dock-song: rgba(0, 32, 91, 0.84);
 }
 html[data-dock-ink="dark"] {
+  --dock-fg: #F6F8FC;
   --dock-muted: rgba(224, 236, 255, 0.74);
   --dock-line: rgba(255, 255, 255, 0.18);
   --dock-accent: #FFDC00;

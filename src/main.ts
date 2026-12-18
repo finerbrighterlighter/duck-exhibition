@@ -54,6 +54,9 @@ function boot(): void {
   const chBodyEl = document.getElementById('ch-body')!;
   const chLinksEl = document.getElementById('ch-links')!;
   const railStops = Array.from(document.querySelectorAll<HTMLButtonElement>('.rail-stop'));
+  const railList = document.querySelector<HTMLElement>('.rail-list');
+  const railNames = railStops.map((btn) => btn.querySelector<HTMLElement>('.stop-name')!);
+  let lastRailU = '';
   const btnSound = document.getElementById('btn-sound') as HTMLButtonElement;
 
   // The works: from the page data (the site writes them at each publish), placed on the arc by works.ts.
@@ -196,7 +199,20 @@ function boot(): void {
       const r = btn.getBoundingClientRect();
       return r.top + r.height * 0.5;
     });
+    // Phone ruler: the place name sits higher than its tick, so it can lie on the other side of the horizon.
+    const nameMids = railNames.map((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top + r.height * 0.5;
+    });
     railStops.forEach((btn, i) => setData(btn, 'ink', st.horizonY > stopMids[i] ? 'paper' : 'dark'));
+    railNames.forEach((el, i) => setData(el, 'ink', st.horizonY > nameMids[i] ? 'paper' : 'dark'));
+
+    // Phone ruler: the marker and the filled line follow the scroll position (0 to 3).
+    const u = st.u.toFixed(4);
+    if (u !== lastRailU) {
+      lastRailU = u;
+      railList?.style.setProperty('--u', u);
+    }
 
     // 3. Swap the caption copy at the midpoint between acts.
     if (st.activeChapterIndex !== renderedChapterIdx) {

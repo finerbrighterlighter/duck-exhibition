@@ -1,6 +1,6 @@
 /* Page layout ("Subtitle"): a latitude ruler on the left, the scene in #stage-slot, the caption below it.
  * The canvas draws every scene inside the #stage-slot rectangle, so layout changes are CSS changes.
- * Phone: the ruler folds into a floating capsule at bottom: 1rem. */
+ * Phone: the ruler lies flat as a hairline above the dock, at bottom: 1rem. */
 
 #stage-slot {
   display: block;
@@ -104,7 +104,7 @@ html .rail-stop {
 }
 html .rail-stop::after {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.875rem;
 }
 html .rail-stop[data-act="0"]::after { content: "16.8°"; }
 html .rail-stop[data-act="1"]::after { content: "13.8°"; }
@@ -173,48 +173,103 @@ html .chapter-links {
     left: 0;
     right: 0;
   }
-  /* Phone: the ruler folds into a floating pill, centred (owner, 2026-12-09), at --pill-b. */
+  /* Phone: the ruler lies flat above the dock (owner, 2026-12-18): a hairline with one tick per act and a
+   * marker at the scroll position. main.ts writes --u (0 to 3) on .rail-list on each frame, so the marker
+   * follows the finger and snaps with the stage spring. The line fills up to the marker: how far to the next act.
+   * Not a raised control: ticks and marker are position marks, like the round dots (house style 06, exceptions). */
   html .act-scrubber {
     top: auto;
     bottom: var(--pill-b);
     left: 50%;
     right: auto;
     transform: translateX(-50%);
-    width: auto;
+    width: min(340px, calc(100vw - 32px));
   }
   html .rail-list {
     display: flex;
     height: auto;
     gap: 0;
-    padding: 0 6px;
-    border: 1px solid var(--dock-line);
-    border-radius: 999px;
-    background: var(--dock-bg, transparent);
+    padding: 0;
+    --u: 0;
   }
+  /* Track from the first tick to the last tick (tick centres sit at 12.5% and 87.5%), filled up to the marker. */
   html .rail-list::before {
-    display: none;
+    display: block;
+    left: 12.5%;
+    right: 12.5%;
+    top: 40px;
+    bottom: auto;
+    width: auto;
+    height: 1.5px;
+    opacity: 1;
+    --fill: calc(var(--u) / 3 * 100%);
+    background: linear-gradient(90deg, var(--dock-fg) var(--fill), var(--dock-line) var(--fill));
+  }
+  html .rail-list::after {
+    content: "";
+    position: absolute;
+    top: 40px;
+    left: calc(12.5% + var(--u) / 3 * 75%);
+    width: 3px;
+    height: 22px;
+    border-radius: 1.5px;
+    transform: translate(-50%, -50%);
+    background: var(--dock-accent);
+    pointer-events: none;
   }
   html .rail-list li {
     position: static;
+    flex: 1;
     transform: none;
   }
   html .rail-stop {
-    min-height: 44px;
-    min-width: 30px;
-    padding: 0 4px 0 22px;
-    flex-direction: row;
+    min-height: 56px;
+    min-width: 0;
+    padding: 0;
   }
-  html .rail-stop .stop-name,
   html .rail-stop::after {
     display: none;
   }
-  html .rail-stop.is-active .stop-name {
-    display: inline;
-    font-size: 0.875rem;
-  }
   html .rail-stop::before,
   html .rail-stop.is-active::before {
-    left: 8px;
+    left: 50%;
+    top: 40px;
+    width: 1.5px;
+    height: 10px;
+    border-radius: 0;
+    transform: translate(-50%, -50%);
+    background: var(--stop-fg);
+    box-shadow: none;
+  }
+  /* Every name sits above its own tick; only the current act's name shows, so nothing moves. */
+  html .rail-stop .stop-name {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translate(-50%, 4px);
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--stop-fg);
+    opacity: 0;
+    transition: opacity 0.25s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  html .rail-stop.is-active .stop-name {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    transition-delay: 0.1s;
+  }
+  html .rail-stop .stop-name[data-ink="paper"] {
+    color: #00205B;
+  }
+  html .rail-stop .stop-name[data-ink="dark"] {
+    color: #F6F8FC;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html .rail-stop .stop-name {
+      transition: none;
+    }
   }
   html .editorial-placard {
     bottom: calc(var(--pill-b) + 58px);

@@ -95,7 +95,7 @@ media/             README screenshot
 ## How it works
 
 - The canvas covers the whole window. Each scene draws inside the `#stage-slot` rectangle, which `layouts.css` places. A layout change is a CSS change.
-- The page has one layout: a latitude ruler on the left (each city sits at its true latitude), the scene in the middle, and the caption below. On phones the ruler folds into a floating capsule, centred at the bottom.
+- The page has one layout: a latitude ruler on the left (each city sits at its true latitude), the scene in the middle, and the caption below. On phones the ruler lies flat at the bottom: a thin line with one tick for each act. A marker moves along the line when you scroll, and the line fills up to the marker. The fill shows how far the next act is.
 - The page sizes the caption band to the text of the longest act, so the text starts at the same position in every act.
 - Background motion (bob, snow, aurora) runs at 30 fps and rests after 12 seconds without input. Motion that the visitor starts runs at the full frame rate.
 - The solid header and dock colours, and `theme-color`, tint the iOS Safari top and bottom bars to match each act.
