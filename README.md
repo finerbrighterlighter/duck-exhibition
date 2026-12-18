@@ -99,7 +99,7 @@ media/             README screenshot
 - The page sizes the caption band to the text of the longest act, so the text starts at the same position in every act.
 - Background motion (bob, snow, aurora) runs at 30 fps and rests after 12 seconds without input. Motion that the visitor starts runs at the full frame rate.
 - The solid header and dock colours, and `theme-color`, tint the iOS Safari top and bottom bars to match each act.
-- Sound is on by default. Browsers start audio only after the first tap, click or key press. After that, each act change plays a short chime, and a tap on the duck plays a quack. The Sound button (or key M) turns the sound off.
+- Sound is on by default. Browsers start audio only after the first tap, click or key press. After that, each act change plays a short chime, and a tap on the duck plays a quack. The Mute button (or key M) turns the sound off. On an iPhone in silent mode, the page plays no sound.
 - Links to site pages are root-relative (`/works/…`). When the page runs outside htunteza.com (a clone, a local server), `main.ts` gives them the `https://htunteza.com` origin, so no link is dead.
 
 ## On htunteza.com
@@ -118,7 +118,7 @@ The page writes `localStorage["htb-exhibition-seen"]` on load. The site's home p
 
 Text uses the house-style typefaces: Atkinson Hyperlegible Next, and Atkinson Hyperlegible Mono for data labels. The files are the same as on htunteza.com (variable weights 200–800). A 0.5 KB font adds the → and ↗ arrows, which Atkinson does not have.
 
-The type follows the house-style rule "Calm type" (guide chapter 5): weights 400 and 700 only, no negative letter spacing, body text 16 px or more on phones and 18 px or more on larger screens, and small text 14 px or more. The labels that the canvas draws in the scenes are chart labels and keep their small sizes. The two controls in the top bar ("Enter site" and "Sound") are raised (guide chapter 6): 4 px corners and a hard shadow below and to the left in the text colour of the bar. When the sound is on, the Sound button sits in its shadow.
+The type follows the house-style rule "Calm type" (guide chapter 5): weights 400 and 700 only, no negative letter spacing, body text 16 px or more on phones and 18 px or more on larger screens, and small text 14 px or more. The labels that the canvas draws in the scenes are chart labels and keep their small sizes. The two controls in the top bar ("Enter site" and "Mute") are raised (guide chapter 6): 4 px corners and a hard shadow below and to the left in the text colour of the bar. Mute is raised while the sound is on. When you press Mute, the button sits in its shadow.
 
 The first load is about 113 KB gzip: fonts 74 KB (the same files as htunteza.com, so the site loads them from the cache), script 28 KB, and HTML, CSS, bar marks and favicon 11 KB. Code draws the scenes, so the page has no images apart from the bar marks and the favicon.
 
