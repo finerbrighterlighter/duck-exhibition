@@ -151,8 +151,7 @@ html .chapter-headline {
 }
 html .chapter-body {
   max-width: 64ch;
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: 1.125rem;
 }
 html .chapter-links {
   justify-content: center;
@@ -169,7 +168,7 @@ html .chapter-links {
     --pill-b: calc(1rem + env(safe-area-inset-bottom, 0px));
   }
   html #stage-slot {
-    top: calc(42px + 6px + env(safe-area-inset-top, 0px));
+    top: calc(56px + 6px + env(safe-area-inset-top, 0px));
     bottom: calc(var(--pill-b) + 58px + var(--cap) - 22px);
     left: 0;
     right: 0;
@@ -211,7 +210,7 @@ html .chapter-links {
   }
   html .rail-stop.is-active .stop-name {
     display: inline;
-    font-size: 0.82rem;
+    font-size: 0.875rem;
   }
   html .rail-stop::before,
   html .rail-stop.is-active::before {
@@ -231,8 +230,7 @@ html .chapter-links {
     font-size: 1.5rem;
   }
   html .chapter-body {
-    font-size: 0.86rem;
-    line-height: 1.42;
+    font-size: 1rem;
   }
   html .chapter-links {
     justify-content: flex-start;
@@ -243,15 +241,13 @@ html .chapter-links {
 /* Tablet portrait: phone arrangement, larger type. */
 @media (min-width: 601px) and (max-width: 860px) {
   html .chapter-kicker {
-    font-size: 0.78rem;
-    height: 18px;
-    line-height: 18px;
+    font-size: 0.875rem;
   }
   html .chapter-headline {
     font-size: 2.3rem;
   }
   html .chapter-body {
-    font-size: 1.06rem;
+    font-size: 1.125rem;
     max-width: 56ch;
   }
   html .chapter-links a {
@@ -284,8 +280,7 @@ html .chapter-links {
     margin-bottom: 6px;
   }
   html .chapter-body {
-    font-size: 0.92rem;
-    line-height: 1.42;
+    font-size: 1.125rem;
   }
   html .chapter-links {
     margin-top: 8px;

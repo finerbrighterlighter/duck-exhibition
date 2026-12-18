@@ -1030,7 +1030,7 @@ export class SpatialStage {
           if (k === nearestK) {
             const tLabel = clamp((this.loupeX + 20 - cX0) / Math.max(1, cX1 - cX0), 0.34, 0.90);
             const lx = lerp(cX0, cX1, tLabel);
-            ctx.font = '600 9.5px "Atkinson Hyperlegible Mono", monospace';
+            ctx.font = '700 9.5px "Atkinson Hyperlegible Mono", monospace';
             ctx.fillStyle = '#FFDC00';
             ctx.fillText('Y(1)', lx, y1At(tLabel) - 6);
             ctx.fillStyle = '#5EEAD4';
@@ -1221,7 +1221,7 @@ export class SpatialStage {
       ctx.stroke();
     }
 
-    ctx.font = `500 ${isMobile ? '7.5px' : '9px'} "Atkinson Hyperlegible Mono", monospace`;
+    ctx.font = `400 ${isMobile ? '7.5px' : '9px'} "Atkinson Hyperlegible Mono", monospace`;
     ctx.fillStyle = 'rgba(195, 216, 255, 0.74)';
     ctx.textAlign = 'left';
     ctx.fillText('2010 · ROUTINE EHR', xStart, axisY - 5);
@@ -1537,7 +1537,7 @@ export class SpatialStage {
         drawCountryPoly(NOR_MAINLAND, projNOR, aboveHorizon);
         drawCountryPoly(NOR_LOFOTEN, projNOR, aboveHorizon);
 
-        ctx.font = `600 ${isMobile ? '7px' : '8.5px'} "Atkinson Hyperlegible Mono", monospace`;
+        ctx.font = `700 ${isMobile ? '7px' : '8.5px'} "Atkinson Hyperlegible Mono", monospace`;
         ctx.textAlign = 'center';
         ctx.fillStyle = aboveHorizon
           ? 'rgba(0, 32, 91, 0.54)'
@@ -1583,7 +1583,7 @@ export class SpatialStage {
         (pt) => Math.abs(pt.y - p.y) < 14 && pt.x - (isMobile ? 110 : 150) < labelX + 48
       );
       if (showMarginLabel && !cityLabelReachesMargin) {
-        ctx.font = `500 ${isMobile ? '7.5px' : '8.5px'} "Atkinson Hyperlegible Mono", monospace`;
+        ctx.font = `400 ${isMobile ? '7.5px' : '8.5px'} "Atkinson Hyperlegible Mono", monospace`;
         ctx.fillStyle = onPaper ? 'rgba(0, 32, 91, 0.72)' : 'rgba(220, 234, 255, 0.68)';
         ctx.textAlign = 'left';
         ctx.fillText(p.label, labelX, p.y + 3);
@@ -1840,7 +1840,7 @@ export class SpatialStage {
     if (!insideLens) {
       const rLoupe = this.getLoupeRadius();
       ctx.save();
-      ctx.font = `500 ${isMobile ? '8px' : '9.5px'} "Atkinson Hyperlegible Mono", monospace`;
+      ctx.font = `400 ${isMobile ? '8px' : '9.5px'} "Atkinson Hyperlegible Mono", monospace`;
       ctx.textBaseline = 'middle';
       // Trondheim's marker already says 2027 (the move); ticks mark two years on the Bangkok part.
       for (const year of ['2023', '2025']) {
@@ -1923,7 +1923,7 @@ export class SpatialStage {
         const wn = nodes[n.idx];
         const major = wn.kind === 'journal';
         const label = `${wn.year} · ${wn.label}`;
-        ctx.font = `${major ? '600' : '500'} ${isMobile ? '7.6px' : '8.8px'} "Atkinson Hyperlegible Mono", monospace`;
+        ctx.font = `${major ? '700' : '400'} ${isMobile ? '7.6px' : '8.8px'} "Atkinson Hyperlegible Mono", monospace`;
         const textW = ctx.measureText(label).width;
         const textH = 11;
 
@@ -2043,7 +2043,7 @@ export class SpatialStage {
         ctx.fillStyle = onPaper ? '#00205B' : b.origin ? '#FFDC00' : '#F6F8FC';
         ctx.fillText(b.title, b.pt.x + b.dx, b.pt.y + b.dy);
 
-        ctx.font = `500 ${isMobile ? '7.2px' : '8.8px'} "Atkinson Hyperlegible Mono", monospace`;
+        ctx.font = `400 ${isMobile ? '7.2px' : '8.8px'} "Atkinson Hyperlegible Mono", monospace`;
         ctx.strokeText(b.sub, b.pt.x + b.dx, b.pt.y + b.dy + 10.5);
         ctx.fillStyle = onPaper
           ? 'rgba(0, 32, 91, 0.78)'
@@ -2137,7 +2137,7 @@ export class SpatialStage {
 
     const chap = CHAPTERS[clamp(Math.round(g.u), 0, CHAPTERS.length - 1)];
     const S = g.S;
-    ctx.font = `600 ${g.isMobile ? '8px' : '9.5px'} "Atkinson Hyperlegible Mono", monospace`;
+    ctx.font = `700 ${g.isMobile ? '8px' : '9.5px'} "Atkinson Hyperlegible Mono", monospace`;
     ctx.textAlign = 'center';
     const capHalfW = ctx.measureText(chap.lensCaption).width * 0.5;
     const capX = clamp(this.loupeX, S.left + capHalfW + 10, S.left + S.width - capHalfW - 10);

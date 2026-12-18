@@ -227,7 +227,7 @@ export function drawDentalInstruments(ctx: CanvasRenderingContext2D, p: Instrume
   });
 
   ctx.fillStyle = `rgba(${NAVY}, ${p.insideLens ? 0.85 : 0.74})`;
-  ctx.font = `500 ${p.isMobile ? '8px' : '9.5px'} "Atkinson Hyperlegible Mono", monospace`;
+  ctx.font = `400 ${p.isMobile ? '8px' : '9.5px'} "Atkinson Hyperlegible Mono", monospace`;
   ctx.textAlign = p.labelAlign;
   ctx.textBaseline = 'middle';
   ctx.fillText(p.label, p.labelX, p.labelY);

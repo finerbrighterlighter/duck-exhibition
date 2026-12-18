@@ -51,10 +51,10 @@ export function drawPerioSheet(
   const showDigits = p.insideLens && bw >= 11;
   const lineA = p.insideLens ? 0.42 : 0.1;
   const labelA = p.insideLens ? 0.78 : 0.22;
-  const labelFont = `500 ${labelH >= 12 ? 8.5 : 7}px "Atkinson Hyperlegible Mono", monospace`;
+  const labelFont = `400 ${labelH >= 12 ? 8.5 : 7}px "Atkinson Hyperlegible Mono", monospace`;
   const digitPx = Math.min(10, bh - 3);
-  const digitFont = `500 ${digitPx}px "Atkinson Hyperlegible Mono", monospace`;
-  const deepDigitFont = `600 ${digitPx}px "Atkinson Hyperlegible Mono", monospace`;
+  const digitFont = `400 ${digitPx}px "Atkinson Hyperlegible Mono", monospace`;
+  const deepDigitFont = `700 ${digitPx}px "Atkinson Hyperlegible Mono", monospace`;
   const labelInk = `rgba(${NAVY}, ${labelA})`;
   const gridInk = `rgba(${NAVY}, ${lineA})`;
   const missingInk = `rgba(${RED_RGB}, ${p.insideLens ? 0.6 : 0.18})`;

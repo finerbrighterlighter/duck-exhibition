@@ -568,7 +568,7 @@ export function renderDentalCast(
   ctx.setLineDash([]);
 
   // Architectural Arch Caption
-  ctx.font = `500 ${isMobile ? '8px' : '9.5px'} "Atkinson Hyperlegible Mono", monospace`;
+  ctx.font = `400 ${isMobile ? '8px' : '9.5px'} "Atkinson Hyperlegible Mono", monospace`;
   ctx.fillStyle = insideLens ? 'rgba(0, 32, 91, 0.85)' : 'rgba(0, 32, 91, 0.74)';
   ctx.textAlign = 'center';
   ctx.fillText(labelText, originX, originY + labelYOffsetMm * pxPerMm);
@@ -627,7 +627,7 @@ export function renderDentalCast(
         const insideBezel =
           !loupeClip || Math.hypot(lx - loupeClip.x, ly - loupeClip.y) <= loupeClip.r - 11;
         if (insideBezel) {
-          ctx.font = `600 ${isMobile ? '7.2px' : '8.2px'} "Atkinson Hyperlegible Mono", monospace`;
+          ctx.font = `700 ${isMobile ? '7.2px' : '8.2px'} "Atkinson Hyperlegible Mono", monospace`;
           ctx.fillStyle = 'rgba(0, 32, 91, 0.68)';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';

@@ -212,15 +212,16 @@ function boot(): void {
     }
 
     // 4. One-line kicker: place, live coordinates between acts, period.
+    // Phones: 38 characters or fewer, so the kicker fits one line at 14 px (Calm type: meta 14 px or more; show less).
     const isMobile = PHONE.matches;
     let kicker: string;
     if (st.u > 2.55) {
       kicker = isMobile
-        ? '04 · Pyinmana → Yangon → Bangkok → Trondheim'
+        ? '04 · Yangon → Bangkok → Trondheim'
         : '04 / 04 · Pyinmana (19.74°N) → Yangon → Bangkok → Trondheim';
     } else if (st.u < 0.35 && st.activeChapterIndex === 0) {
       kicker = isMobile
-        ? '01 · From Pyinmana · Yangon 16.84°N · 2012–2019 · BDS'
+        ? '01 · Yangon 16.84°N · 2012–2019 · BDS'
         : '01 / 04 · From Pyinmana (19.74°N) · Yangon · 2012–2019 · BDS';
     } else {
       const i0 = Math.max(0, Math.min(2, Math.floor(st.u)));
@@ -230,7 +231,7 @@ function boot(): void {
       const lon = lerp(CHAPTERS[i0].lon, CHAPTERS[i1].lon, frac);
       const activeChap = CHAPTERS[Math.min(2, st.activeChapterIndex)];
       kicker = isMobile
-        ? `${activeChap.index} · ${lat.toFixed(2)}°N, ${lon.toFixed(2)}°E · ${activeChap.period}`
+        ? `${activeChap.index} · ${lat.toFixed(2)}°N · ${activeChap.period}`
         : `${activeChap.index} / 04 · ${lat.toFixed(2)}°N, ${lon.toFixed(2)}°E · ${activeChap.place} · ${activeChap.period}`;
     }
     if (kicker !== liveCoordsEl.textContent) liveCoordsEl.textContent = kicker;

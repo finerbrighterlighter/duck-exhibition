@@ -118,6 +118,8 @@ The page writes `localStorage["htb-exhibition-seen"]` on load. The site's home p
 
 Text uses the house-style typefaces: Atkinson Hyperlegible Next, and Atkinson Hyperlegible Mono for data labels. The files are the same as on htunteza.com (variable weights 200–800). A 0.5 KB font adds the → and ↗ arrows, which Atkinson does not have.
 
+The type follows the house-style rule "Calm type" (guide chapter 5): weights 400 and 700 only, no negative letter spacing, body text 16 px or more on phones and 18 px or more on larger screens, and small text 14 px or more. The labels that the canvas draws in the scenes are chart labels and keep their small sizes. The two controls in the top bar ("Enter site" and "Sound") are raised (guide chapter 6): 4 px corners and a hard shadow below and to the left in the text colour of the bar. When the sound is on, the Sound button sits in its shadow.
+
 The first load is about 113 KB gzip: fonts 74 KB (the same files as htunteza.com, so the site loads them from the cache), script 28 KB, and HTML, CSS, bar marks and favicon 11 KB. Code draws the scenes, so the page has no images apart from the bar marks and the favicon.
 
 ## Licences
