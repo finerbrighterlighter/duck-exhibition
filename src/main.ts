@@ -431,15 +431,20 @@ function boot(): void {
     });
   });
 
-  // Sound is on by default: open the audio context on the first tap, click or key (browser rule).
-  const unlockAudio = () => audio.unlock();
-  for (const ev of ['pointerdown', 'keydown', 'touchend'] as const) {
-    window.addEventListener(ev, unlockAudio, { once: true, passive: true });
-  }
+  // Sound is on by default: open the audio context on a tap, click or key (browser rule). iOS counts
+  // touchend and pointerup as a tap, not touchstart or a touch pointerdown, and a swipe may not count.
+  // So the listeners stay until the context runs (they were `once`, and a first swipe used them up).
+  const UNLOCK_EVENTS = ['pointerup', 'touchend', 'click', 'keydown'] as const;
+  const unlockAudio = () => {
+    if (!audio.unlock()) return;
+    for (const ev of UNLOCK_EVENTS) window.removeEventListener(ev, unlockAudio);
+  };
+  for (const ev of UNLOCK_EVENTS) window.addEventListener(ev, unlockAudio, { passive: true });
 
+  // Mute is a toggle button: raised (not pressed) = sound on; pressed = muted. The label stays "Mute".
   btnSound.addEventListener('click', () => {
     const muted = audio.toggleMute();
-    btnSound.setAttribute('aria-pressed', muted ? 'false' : 'true');
+    btnSound.setAttribute('aria-pressed', muted ? 'true' : 'false');
   });
 
   window.addEventListener('keydown', (e) => {

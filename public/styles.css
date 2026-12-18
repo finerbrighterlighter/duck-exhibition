@@ -271,7 +271,7 @@ html[data-top-ink="dark"] .mark-lockup.mark-dark {
 }
 
 /* Raised: the shadow takes the text colour of the bar ground (navy on yellow, pale navy #CFDBF2 on navy and dark).
- * On (Sound on) or pressed, the control moves into its shadow. The focus ring stays. */
+ * Pressed (Mute on: sound off) or held, the control moves into its shadow; sound on is the raised default (owner, 2026-12-18). The focus ring stays. */
 .site-link,
 .sound-toggle {
   border-radius: var(--r-ctl);
@@ -297,12 +297,12 @@ html[data-top-ink="dark"] .mark-lockup.mark-dark {
   background: var(--top-muted);
 }
 
-.sound-toggle[aria-pressed="true"] .sound-pip {
+.sound-toggle[aria-pressed="false"] .sound-pip {
   background: var(--red);
   box-shadow: 0 0 6px rgba(186, 12, 47, 0.8);
 }
 
-html[data-top-ink="dark"] .sound-toggle[aria-pressed="true"] .sound-pip {
+html[data-top-ink="dark"] .sound-toggle[aria-pressed="false"] .sound-pip {
   background: var(--yellow);
   box-shadow: 0 0 7px rgba(255, 220, 0, 0.85);
 }

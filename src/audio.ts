@@ -1,4 +1,4 @@
-// Sound: on by default (owner, 2026-12-09); the Sound button turns it off. When on, a short chime plays on each act change and a quack on a duck tap
+// Sound: on by default (owner, 2026-12-09); the Mute button turns it off (owner, 2026-12-18). When on, a short chime plays on each act change and a quack on a duck tap
 // (the quack file comes from the optional private-assets/ folder).
 
 const CHAPTER_FREQS = [523.25, 392.0, 587.33, 440.0]; // C5, G4, D5, A4
@@ -10,10 +10,22 @@ export class MonographAudio {
 
   /** Browsers start audio only after a tap, click or key. main.ts calls this on the first one, so the
    * chimes that scrolling plays later can sound. */
-  unlock(): void {
-    if (this.muted) return;
+  unlock(): boolean {
+    if (this.muted) return false;
     const ctx = this.ensureContext();
-    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+    if (!ctx) return true; // no Web Audio: nothing to unlock
+    if (ctx.state === 'running') return true;
+    ctx.resume().catch(() => {});
+    // iOS Safari: a sound started inside the gesture opens the output (one silent sample).
+    try {
+      const src = ctx.createBufferSource();
+      src.buffer = ctx.createBuffer(1, 1, 22050);
+      src.connect(ctx.destination);
+      src.start(0);
+    } catch {
+      // ignore
+    }
+    return (ctx.state as string) === 'running';
   }
 
   private ensureContext(): AudioContext | null {
